@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% load static %}
+ {% block content %}
+    <!-- Header Start -->
+    <div class="container-fluid bg-primary py-5 mb-5 page-header">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1 class="display-3 text-white animated slideInDown">Appui au développement des systèmes nationaux d'évaluation</h1>
+                    <nav aria-label="breadcrumb">
+                         <ol class="breadcrumb justify-content-center">
+                          <li class="breadcrumb-item"><a class="text-white" href="#">Accueil</a></li>
+                          <li class="breadcrumb-item text-white active" aria-current="page"><a class="text-white" href="{% url 'appui' %}">Appui</a></li>
+                          <li class="breadcrumb-item text-white active" aria-current="page"><a class="text-white" href="{% url 'renforcement' %}">Renforcement </a></li>
+                          <li class="breadcrumb-item text-white active" aria-current="page"><a class="text-white" href="{% url 'recherche' %}">Recherche </a></li>
+                          <li class="breadcrumb-item text-white active" aria-current="page"><a class="text-white" href="{% url 'promotion' %}">Promotion </a></li>
+                          </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Header End -->
+    <!-- About Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="img-fluid position-absolute w-150 h-125" src="{% static 'img/cesag.jpg' %}" alt="" style="object-fit: cover;">
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <h6 class="section-title bg-white text-start text-primary pe-3">Que visons-nous?</h6> <br>
+                   <br>
+                    <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Renforcer les cadres réglementaires de suivi et évaluation (S&E) dans les pays d’Afrique francophone.
+</p> <br>
+                    <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Générer des champions et institutions engagés en faveur de l’évaluation.</p><br>
+                    <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Développer des pratiques orientées vers l’apprentissage.</p><br>
+                    <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Ancrer une culture de la décision publique basée sur les preuves.</p>
+                </div>
+                 <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <h6 class="section-title bg-white text-start text-primary pe-3">Que faisons-nous ?</h6><br>
+                    <br>
+                   <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Diagnostics institutionnels.</p><br>
+                   <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Études et analyses.</p><br>
+                   <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Élaboration de politiques nationales d’évaluation.</p><br>
+                   <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Coaching et accompagnement.</p><br>
+                   <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Développement d’outils.</p><br>
+                   <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Formations ciblées et personnalisées.</p><br>
+                </div>    
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="img-fluid position-absolute w-150 h-125" src="{% static 'img/appui01.jpg' %}" alt="" style="object-fit: cover;">
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                   <h1 class="mb-4">Quelques réalisations récentes</h1>
+                    <p class="mb-4" align="justify">         
+                        <p class="mb-0"><i class="fa fa-copy text-primary me-2"></i><b>Congo (2024) :</b> Diagnostic des capacités nationales en évaluation selon la méthodologie MESA et formulation de recommandations co-construites pour renforcer le système national
+                        </p> <br>
+                        <p class="mb-0"><i class="fa fa-copy text-primary me-2"></i><b>Côte d’Ivoire (2023-2024) : </b>Élaboration et suivi des décrets d’opérationnalisation de la loi sur l’évaluation des politiques publiques, avec UNICEF
+                        </p> <br>
+                        <p class="mb-0"><i class="fa fa-copy text-primary me-2"></i><b>Togo (2023) : </b>Organisation de la Semaine nationale de l’évaluation avec le Ministère du Plan, ReTEVA et UNICEF
+                        </p><br>
+                        <p class="mb-0"><i class="fa fa-copy text-primary me-2"></i><b>Bénin (2024) :</b>Formation de 20 députés et 10 cadres parlementaires sur l’évaluation, et appui technique à l’actualisation du Guide méthodologique national d’évaluation
+                       </p>
+                    </p>
+                </div>
+                 <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="img-fluid position-absolute w-250 h-250" src="{% static 'img/appui02.jpg' %}" alt="" style="object-fit: cover;">
+                    </div>
+                </div>
+                
+            </div>
+            </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- About End -->
+        
+        
+{% include "footer.html" %}
+</body>
+
+</html>
+ {% endblock content %}

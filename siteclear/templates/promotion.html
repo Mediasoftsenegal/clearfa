@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% load static %}
+ {% block content %}
+    <!-- Header Start -->
+    <div class="container-fluid bg-primary py-5 mb-5 page-header">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1 class="display-3 text-white animated slideInDown">Promotion de l'évaluation et dissémination des connaissances</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center">
+                          <li class="breadcrumb-item"><a class="text-white" href="{% url 'accueil' %}">Accueil</a></li>
+                          <li class="breadcrumb-item text-white active" aria-current="page"><a class="text-white" href="{% url 'appui' %}">Appui</a></li>
+                          <li class="breadcrumb-item text-white active" aria-current="page"><a class="text-white" href="{% url 'renforcement' %}">Renforcement </a></li>
+                          <li class="breadcrumb-item text-white active" aria-current="page"><a class="text-white" href="{% url 'recherche' %}">Recherche </a></li>
+                          <li class="breadcrumb-item text-white active" aria-current="page"><a class="text-white" href="{% url 'promotion' %}">Promotion </a></li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Header End -->
+    <!-- About Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="img-fluid position-absolute w-150 h-125" src="{% static 'img/promo01j.jpg' %}" alt="" style="object-fit: cover;">
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <h6 class="section-title bg-white text-start text-primary pe-3">Que visons-nous ?</h6><br><br>
+                   
+                        <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i> Partager les expériences et bonnes pratiques en S&E à l’échelle locale, régionale et internationale.</p>
+                
+                    <p class="mb-4"></p>
+                </div>
+                 <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <h6 class="section-title bg-white text-start text-primary pe-3">Comment nous y prenons-nous ?</h6><br><br>    
+                      <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i> Organisation d’événements (gLOCAL Evaluation Week, webinaires, conférences, journées nationales d’évaluation).</p> 
+                    <br>
+                     <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i> Publications (newsletters, observatoire, études).</p> 
+                    <br>
+                     <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i> Partenariats avec réseaux, associations et institutions régionales et internationales.</p> 
+                    <br>
+                </div>    
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="img-fluid position-absolute w-150 h-125" src="{% static 'img/promo02.jpg' %}" alt="" style="object-fit: cover;">
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                   <h1 class="mb-4">Quelques rencontres marquantes</h1>
+                    <p class="mb-4" align="justify">         
+                        <p class="mb-0"><i class="fa fa-copy text-primary me-2"></i><b>Sénégal (2024) :</b> Journée nationale d’évaluation, avec échanges Sud-Sud (Bénin, Côte d’Ivoire)
+                        </p><br>
+                        <p class="mb-0"><i class="fa fa-copy text-primary me-2"></i><b>Côte d’Ivoire (2023)  :</b> Journée nationale d’évaluation, avec échanges Sud-Sud (Bénin, Côte d’Ivoire)
+                       </p><br>
+                       <p class="mb-0"><i class="fa fa-copy text-primary me-2"></i><b> gLOCAL 2024 : </b> Organisation de plusieurs webinaires thématiques (évaluations sensibles aux jeunes, évaluation en contexte de fragilité, etc.)
+                        </p><br>
+                         <p class="mb-0"><i class="fa fa-copy text-primary me-2"></i><b> Table ronde régionale (2021)  </b>: Sur l’efficacité des politiques publiques face au Covid-19 et à la réforme du budget programme
+                     </p><br>
+                    </p>
+                </div>
+                 <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="img-fluid position-absolute w-250 h-250" src="{% static 'img/promo03.jpg' %}" alt="" style="object-fit: cover;">
+                    </div>
+                </div>
+                
+            </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- About End -->
+        
+        
+{% include "footer.html" %}
+</body>
+
+</html>
+ {% endblock content %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+
+    <!-- Header Start -->
+    <div class="container-fluid bg-primary py-5 mb-5 page-header">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1 class="display-3 text-white animated slideInDown">Clear dans le monde</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center">
+                            <li class="breadcrumb-item"><a class="text-white" href="#">Accueil</a></li>
+                            <li class="breadcrumb-item text-white active" aria-current="page">Qui sommes-nous?</li>
+                            <li class="breadcrumb-item text-white active" aria-current="page">Clear dans le monde</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Header End -->
+
+    <!-- About Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="img-fluid position-absolute w-150 h-125" src="{% static 'img/map.png' %}" alt="" style="object-fit: cover;">
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <h6 class="section-title bg-white text-start text-primary pe-3">Présentation globale</h6>
+                    <p class="mb-4" align="justify">CLEAR (Centers for Learning on Evaluation and Results) est une initiative globale qui promeut l’utilisation de l’évidence pour améliorer l’efficacité des politiques publiques et des programmes dans les pays en développement. L’initiative est prise en charge par un consortium de onze (11) bailleurs et sa coordination est logée au Groupe Indépendant d’Evaluation (IEG) au siège de la Banque mondiale à Washington.</p>
+                    <p class="mb-4">Six (6) Centres régionaux sont mis en place au sein d’institutions académiques de renom au Sénégal, en Afrique du Sud, au Mexique, au Brésil, à New Delhi et en Chine.</p>
+                    <p class="mb-4">Le CESAG (Centre Africain d’Etudes supérieures en Gestion) basé à Dakar au Sénégal abrite depuis janvier2013 le Centre régional de CLEAR pour l’Afrique francophone (CLEAR FA).</p>
+                </div>
+                 <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <h6 class="section-title bg-white text-start text-primary pe-3">Bailleurs</h6>
+                    <p class="mb-4" align="justify">CLEAR travaille en étroite collaboration avec nos partenaires financiers pour maximiser notre impact. Nous remercions chaleureusement leurs conseils et leur soutien continu.</p>
+                </div>    
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="img-fluid position-absolute w-150 h-125" src="{% static 'img/banc_bailleurs.jpg' %}" alt="" style="object-fit: cover;">
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <h6 class="section-title bg-white text-start text-primary pe-3">Les centres régionaux</h6>
+                    <p class="mb-4" align="justify">CLEAR est un réseau mondial dédié à l’amélioration des politiques, de la planification et de la mise en œuvre en renforçant les systèmes et les capacités de suivi et d’évaluation.</p>
+                </div>
+                 <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="img-fluid position-absolute w-250 h-250" src="{% static 'img/centres-regionaux.jpg' %}" alt="" style="object-fit: cover;">
+                    </div>
+                </div>
+            </div>
+
+            </div>
+               
+                
+            </div>
+        </div>
+    </div>
+    
+    <!-- About End -->
+        
+        
+{% include "footer.html" %}
+</body>
+
+</html>
+ {% endblock content %}

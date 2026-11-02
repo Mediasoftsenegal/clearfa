@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% load static %}
+ {% block content %}
+  <!-- Header Start -->
+    <div class="container-fluid bg-primary py-5 mb-5 page-header">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1 class="display-3 text-white animated slideInDown">Notre expertise</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center">
+                            <li class="breadcrumb-item"><a class="text-white" href="#">Accueil</a></li>
+                            <li class="breadcrumb-item text-white active" aria-current="page">Qui sommes-nous?</li>
+                            <li class="breadcrumb-item text-white active" aria-current="page">Notre expertise</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Header End -->
+    <!-- expertise Start - -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-80">
+                        <img class="img-fluid position-absolute w-150 h-95" src="{% static 'img/expertise.jpg' %}" alt="" style="object-fit: cover;">
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                     <h1 class="mb-4">Que faisons-nous ?</h1>
+                    <p class="mb-4" align="justify"><ul>
+                        <li align="justify"> La formation par l’enseignement de cours de base et avancés en S&E et ses domaines connexes, afin de préparer une masse critique de professionnels locaux qualifiés et capables de prendre en charge les besoins spécifiques de la région;</li> <br>
+                        <li align="justify"> l’appui conseil et l’assistance technique au niveau national, sectoriel et organisationnel pour renforcer les systèmes et créer un environnement favorable; </li> <br>
+                        <li align="justify"> la recherche appliquée et l’innovation méthodologique pour renforcer la qualité des travaux d’évaluation.   </li> 
+                    </ul>
+                    </p>
+                    <p class="mb-4">Par ailleurs, le Centre travaille également à</p>
+                    <p class="mb-4">
+                        <ul>
+                            <li align="justify"> La promotion d’une culture évaluative forte à travers le plaidoyer et le soutien au leadership des associations et réseaux nationaux de S&E en Afrique francophone.La promotion d’une culture évaluative forte à travers le plaidoyer et le soutien au leadership des associations et réseaux nationaux de S&E en Afrique francophone.
+                            </li>
+                        </ul>
+                    </p>
+                </div>
+                <br><br><br>
+                 <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                     <h1 class="mb-4">Qui ciblons-nous ?</h1>
+                    <p class="mb-4" align="justify"></p>
+                </div>    
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="img-fluid position-absolute w-150 h-125" src="{% static 'img/cibles.png' %}" alt="" style="object-fit: cover;">
+                    </div>
+                </div>
+                <h1 class="mb-4">En quoi nous distinguons nous ?</h1>
+                 <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                          <img class="img-fluid position-absolute w-150 h-125" src="{% static 'img/distinct.jpeg' %}" alt="" style="object-fit: cover;">
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                    
+                    <p class="mb-4" align="justify"><ul>
+                        <li> Notre principale valeur ajoutée est notre expertise internationale en matière de Suivi et Evaluation et ses domaines connexes, ainsi que la gestion de la performance.</li><br>
+                        
+                        <li> Nous sommes un centre d’excellence en matière de renforcement de capacités et d’assistance technique.</li> <br>
+                        <li> Notre ancrage institutionnel au sein du CESAG, une référence régionale crédible en matière de management publique au sein de l’UEMOA, et notre appartenance à un réseau mondial de centres régionaux CLEAR nous permettent de mobiliser une expertise multidisciplinaire, de haute facture et à moindre coût.</li><br>
+                         <li> Cet avantage comparatif nous permet d’accroitre notre capacité de réponse au travers d’une large gamme de produits et services, mais également nous permet d’être compétitif sur le marché en assurant une qualité de service irréprochable.</li>
+                    </ul></p>
+                </div>
+                
+            </div>
+
+            </div>
+               
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- expertise End -->
+ {% include "footer.html" %}
+</body>
+
+</html>
+ {% endblock content %}

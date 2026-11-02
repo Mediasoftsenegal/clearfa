@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% load static %}
+ {% block content %}
+  <!-- Header Start -->
+    <div class="container-fluid bg-primary py-5 mb-5 page-header">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1 class="display-3 text-white animated slideInDown">Equipe</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center">
+                            <li class="breadcrumb-item"><a class="text-white" href="#">Accueil</a></li>
+                            <li class="breadcrumb-item text-white active" aria-current="page">Equipe</li>
+                            <li class="breadcrumb-item text-white active" aria-current="page">Amos Menard</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Header End -->
+    <!-- Appui Start - -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="img-fluid position-absolute w-150 h-125" src="{% static 'img/Amos_,menard.jpg' %}" alt="" style="object-fit: cover;">
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <h6 class="section-title bg-white text-start text-primary pe-3">Coordonnateur Adjoint</h6>
+                    <p class="mb-4" align="justify">M. Ménard est un économiste spécialisé dans l'évaluation des politiques publiques et des programmes de développement, avec plus de dix ans d'expérience dans le renforcement des systèmes nationaux de suivi et évaluation (S&E) dans les pays francophones d'Afrique. <br><br>Ses compétences incluent l'analyse coûts-avantages, l'analyse de données et la gestion des connaissances. Actuellement, il est Coordonnateur adjoint du Centre régional CLEAR pour l'Afrique francophone, où il supervise des activités de formation pour développer des professionnels de l'évaluation. <br><br>Il a travaillé dans plusieurs pays, notamment le Sénégal, le Togo et le Bénin. M. Ménard a siégé au comité exécutif du Réseau Africain des Parlementaires pour l’Évaluation du Développement (APNODE) de 2021 à 2023.</p>
+                  <div class="w-100  justify-content-center position-relative bottom-0 start-0 mb-4">
+                        <a href="{% url 'equipe' %}" class="flex-shrink-0 btn btn-sm btn-primary px-3 border-end" style="border-radius: 30px 30px 0 30px;">Equipe</a>
+                    </div>
+                </div>
+                
+
+            </div>
+               
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- Appui End -->
+ {% include "footer.html" %}
+</body>
+
+</html>
+ {% endblock content %}

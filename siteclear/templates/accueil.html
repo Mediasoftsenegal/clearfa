@@ -1,0 +1,574 @@
+<!-- {% extends "base.html" %} -->
+
+{% load static %}
+
+{% block content %}
+<!-- Bande d'actualités défilantes -->
+<div class="container-fluid bg-primary py-2 mb-0">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-2">
+                <span class="text-white fw-bold">
+                    <i class="fas fa-bullhorn me-2"></i>Actualités
+                </span>
+            </div>
+            <div class="col-md-10">
+                <div class="news-ticker">
+                    <div class="news-ticker-content">
+                        {% if slider_actualites %}
+                            {% for actualite in slider_actualites|slice:":3" %}
+                                <div class="news-item">
+                                    <a href="{% url 'articles' actualite.slug %}" class="text-white text-decoration-none">
+                                        <span class="fw-bold">{{ actualite.titre|truncatechars:150 }}</span>
+                                        <span class="mx-2">•</span>
+                                    </a>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="news-item">
+                                <span class="text-white">Aucune actualité à afficher</span>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Carousel Section -->
+<div class="container-fluid px-0 mb-5">
+    {% if not slider_actualites %}
+        <div class="alert alert-info">Aucune actualité à afficher dans le slider</div>
+    {% else %}
+    <div class="owl-carousel header-carousel position-relative" style="background: #000;">
+        
+        {% for actualite in slider_actualites %}
+        <div class="item">
+            <div class="image-container" style="position: relative; height: 600px;">
+            {% if actualite.image_slider %}
+            <img class="img-fluid" 
+                src="{{ actualite.image_slider.url }}" 
+                alt="{{ actualite.titre }}"
+                style="width: 100%; height: 600px; object-fit: cover;">
+            {% else %}
+            <img class="img-fluid" 
+                src="{% static 'img/default-slide.jpg' %}" 
+                alt="Image par défaut"
+                style="width: 100%; height: 568px; object-fit: cover;">
+            {% endif %}
+            </div>
+            <!-- Overlay noir semi-transparent permanent -->
+            <div class="image-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+             background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 60%, rgba(0,0,0,0.1) 100%);"></div>
+            
+            <div class="carousel-caption">
+                <!-- Votre contenu existant -->
+                <h5 class="text-primary text-uppercase mb-3 animated slideInDown" align="left">{{ actualite.categorie|default:"Actualité" }}</h5>    
+                <!-- Correction: utilisation de classes responsives pour le titre -->
+                <h4 class="display-5 display-md-4 display-lg-3 text-white animated slideInDown">{{ actualite.titre|truncatechars:100 }}</h4>
+                <p class="d-none d-md-block fs-5 text-white mb-4 pb-2">{{ actualite.contenu|striptags|safe|truncatechars:250 }}</p>
+                <div class="row justify-content-start">
+                    <div class="col-sm-10 col-lg-8">
+                        <div class="d-flex flex-column flex-md-row">
+                            <a href="{% url 'articles' actualite.slug %}" class="btn btn-primary py-md-3 px-md-5 me-md-3 mb-2 mb-md-0 animated slideInLeft">
+                                <i class="fas fa-book-reader me-2"></i>Lire plus
+                            </a>
+                            {% if actualite.lien_externe %}
+                            <a href="{{ actualite.lien_externe }}" class="btn btn-light py-md-3 px-md-5 animated slideInRight" target="_blank">
+                                <i class="fas fa-external-link-alt me-2"></i>Voir
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>   
+        </div>  
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+
+{% block scripts %}
+<style>
+    /* Styles pour la bande d'actualités défilantes */
+    .news-ticker {
+        position: relative;
+        overflow: hidden;
+        height: 30px;
+    }
+    
+    .news-ticker-content {
+        position: absolute;
+        white-space: nowrap;
+        animation: ticker 30s linear infinite;
+    }
+    
+    .news-item {
+        display: inline-block;
+        padding: 0 20px;
+    }
+    
+    @keyframes ticker {
+        0% { transform: translateX(100%); }
+        100% { transform: translateX(-100%); }
+    }
+    
+    /* Styles complémentaires */
+    .owl-carousel .image-container {
+        position: relative;
+    }
+    
+    .owl-carousel .image-overlay {
+        background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.7) 100%);
+    }
+    
+    .owl-carousel .carousel-caption {
+        z-index: 10; /* S'assure que le texte est au-dessus de l'overlay */
+    }
+    
+    .owl-carousel .display-3 {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Ombre portée pour meilleure lisibilité */
+    }
+    
+    .owl-carousel .fs-5 {
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    }
+</style>
+<script>
+$(document).ready(function(){
+    $(".header-carousel").owlCarousel({
+        items: 1,
+        loop: true,
+        autoplay: true,
+        autoplayTimeout: 5000,
+        autoplayHoverPause: true,
+        nav: true,
+        dots: true, // Désactive les points de navigation
+        
+        smartSpeed: 500,
+        navText: [
+            '<i class="bi bi-chevron-left"></i>',
+            '<i class="bi bi-chevron-right"></i>'
+        ],
+        onInitialize: function() {
+            $('.owl-stage').height($('.owl-item.active').height());
+        }
+    });
+    
+    $(window).resize(function(){
+        $('.owl-stage').height($('.owl-item.active').height());
+    });
+});
+</script>
+
+{% endblock %}
+
+<!-- Le reste du code reste inchangé -->
+<!-- Service Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="row g-4">
+            <h1 class="mb-4">Axes d'intervention</h1>
+            <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="service-item text-center pt-3">
+                    <div class="p-4">
+                        <i class="fa fa-3x fa-graduation-cap text-info mb-4"></i>
+                        <h5 class="mb-3">Appui au développement des systèmes nationaux d'évaluation</h5>
+                    </div>
+                </div> <br><div class="w-100  justify-content-center position-relative bottom-0 start-0 mb-4">
+                        <a href="{% url 'appui' %}" class="flex-shrink-0 btn btn-sm btn-primary px-3 border-end" style="border-radius: 30px 30px 0 30px;">lire la suite</a>
+                    </div>
+            </div>
+           
+            <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.3s">
+                <div class="service-item text-center pt-3">
+                    <div class="p-4">
+                        <i class="fa fa-3x fa-globe text-primary mb-4"></i>
+                        <h5 class="mb-3">Renforcement des capacités individuelles par la formation</h5>
+                    </div>
+                </div><br><div class="w-100  justify-content-center position-relative bottom-0 start-0 mb-4">
+                        <a href="{% url 'renforcement' %}" class="flex-shrink-0 btn btn-sm btn-primary px-3 border-end" style="border-radius: 30px 30px 0 30px;">lire la suite</a>
+                    </div>
+            </div>
+            <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.5s">
+                <div class="service-item text-center pt-3">
+                    <div class="p-4">
+                        <i class="fa fa-3x fa-home text-primary mb-4"></i>
+                        <h5 class="mb-3">Recherche appliquée et développement des connaissances.</h5>
+                    </div>
+                </div>
+                <br><div class="w-100  justify-content-center position-relative bottom-0 start-0 mb-4">
+                        <a href="{% url 'recherche' %}" class="flex-shrink-0 btn btn-sm btn-primary px-3 border-end" style="border-radius: 30px 30px 0 30px;">lire la suite</a>
+                    </div>
+            </div>
+            <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.7s">
+                <div class="service-item text-center pt-3">
+                    <div class="p-4">
+                        <i class="fa fa-3x fa-book-open text-primary mb-4"></i>
+                        <h5 class="mb-3">Promotion de l'évaluation et dissémination des connaissances</h5>
+                        </div>
+                </div>
+                <br><div class="w-100  justify-content-center position-relative bottom-0 start-0 mb-4">
+                        <a href="{% url 'promotion' %}" class="flex-shrink-0 btn btn-sm btn-primary px-3 border-end" style="border-radius: 30px 30px 0 30px;">lire la suite</a>
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Service End -->
+
+<!-- Coordonnateur Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="img-fluid position-absolute w-105 h-125" src="{% static 'img/edoe2-site-web-300x198.png'%}" alt="" style="object-fit: cover;">
+                    
+                    </div>
+                    
+                </div>
+                <div class="col-lg-8 wow fadeInUp" data-wow-delay="0.3s">
+                    <h6 class="section-title bg-white text-start text-primary pe-3">Clear Fa</h6>
+                    <h1 class="mb-4">Mot du Coordonnateur</h1>
+                    <p class="mb-4">Chers internautes,</p>
+                    <p class="mb-4" align="justify">Dans un objectif de consolidation, CLEAR FA a dédié l’année 2025 à la poursuite de la mise en œuvre des feuilles de route élaborées 
+                        conjointement avec ses partenaires dans plusieurs pays prioritaires, tels que le Bénin, la Côte d’Ivoire, le Congo et le Togo. 
+                        Le centre a également intensifié ses efforts de plaidoyer en vue de (re)mobiliser les acteurs nationaux de l’évaluation dans des pays 
+                        tels que le Gabon, le Sénégal et Madagascar.</p>
+                    <h6 class="section-title bg-white text-start text-primary pe-3">Quelques chiffres essentiels</h6>
+                    <div class="row gy-2 gx-4 mb-4">
+                        
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Nombre de pays accompagnés : </p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"> 14</i>  </p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Nombre de personnes formées : </p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"> 302</i> </p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Nombre de participants à des évènements de vulgarisation (conférence, webinaires) : </p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"> 2688</i></p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i> </i></p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class=" text-primary me-2"> Edoé Djimitri AGBODJAN <br> Coordonnateur de CLEAR FA</i></p>
+                        </div>
+                    </div>
+                    <div class="w-100  justify-content-center position-relative bottom-0 start-0 mb-4">
+                        <a href="#" class="flex-shrink-0 btn btn-sm btn-primary px-3 border-end" style="border-radius: 30px 30px 0 30px;">lire la suite</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Coordonnateur End -->
+    <!-- About Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <h6 class="section-title bg-white text-start text-primary pe-3">Qui sommes-nous?</h6>
+                    <h1 class="mb-4">Bienvenue au CLEAR FA</h1>
+                    <p class="mb-4">CLEAR (Center for Learning on Evaluation and Results – Centre de formation sur l’évaluation et les résultats).</p>
+                    <p class="mb-4">une initiative globale dont l’objectif est d’aider les pays en développement à renforcer leurs capacités en matière de suivi et d’évaluation (S&E) et en gestion axée sur les résultats de développement (GRD)</p>
+                    <h6 class="section-title bg-white text-start text-primary pe-3">Principales cibles</h6>
+                    <div class="row gy-2 gx-4 mb-4">
+                        
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Universitaires</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Professionnels du S&E</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Société civile</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Gouvernements</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Parlementaires</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Agences de développement</p>
+                        </div>
+                    </div>
+                    <div class="w-100  justify-content-center position-relative bottom-0 start-0 mb-4">
+                        <a href="https://drive.google.com/file/d/1mZ1ZGDJmzGHik2v5nGQpvQSsg6kpyVxp/view?usp=sharing"  target="_blank" class="flex-shrink-0 btn btn-sm btn-primary px-3 border-end" style="border-radius: 30px 30px 0 30px;">lire la suite</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="img-fluid position-absolute w-100 h-100" src="{% static 'img/Cesag2.jpg'%}" alt="" style="object-fit: cover;">
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    <!-- About End -->
+
+    <!-- Categories Start -->
+    <div class="container-xxl py-5 category">
+        <div class="container">
+            <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+                <h6 class="section-title bg-white text-center text-primary px-3">Formations</h6>
+                <h1 class="mb-5"> Catalogue</h1>
+            </div>
+            <div class="row g-3">
+                <div class="col-lg-12 col-md-12">
+                    <div class="row g-3">
+                        <div class="col-lg-3 col-md-12 wow zoomIn" data-wow-delay="0.3s">
+                            <a class="position-relative d-block overflow-hidden" href="">
+                                <img class="img-fluid" src="{% static 'img/seraf2.0.jpg'%}" alt="">
+                                <div class="bg-white text-center position-absolute bottom-0 end-0 py-2 px-3" style="margin: 1px;">
+            
+                                    <small class="text-primary"></small>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-lg-3 col-md-12 wow zoomIn" data-wow-delay="0.3s">
+                            <a class="position-relative d-block overflow-hidden" href="">
+                                <img class="img-fluid" src="{% static 'img/formation02.jpg'%}" alt="">
+                                <div class="bg-white text-center position-absolute bottom-0 end-0 py-2 px-3" style="margin: 1px;">
+                      
+                                    <small class="text-primary"></small>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-lg-3 col-md-12 wow zoomIn" data-wow-delay="0.5s">
+                            <a class="position-relative d-block overflow-hidden" href="">
+                                <img class="img-fluid" src="{% static 'img/formation03.jpg'%}" alt="">
+                                <div class="bg-white text-center position-absolute bottom-0 end-0 py-2 px-3" style="margin: 1px;">
+            
+                                    <small class="text-primary"></small>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-lg-3 col-md-12 wow zoomIn" data-wow-delay="0.5s">
+                            <a class="position-relative d-block overflow-hidden" href="">
+                                <img class="img-fluid" src="{% static 'img/catalogue.jpg'%}" alt="">
+                                <div class="bg-white text-center position-absolute bottom-0 end-0 py-2 px-3" style="margin: 1px;">
+                
+                                    <small class="text-primary"></small>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-lg-10 col-md-12">
+                    
+                    </div>
+                    <div class="col-lg-2 col-md-12">
+                        <div class="w-100  justify-content-right position-relative bottom-0 start-0 mb-4">
+                        <a href="{% url 'catalogue' %}" class="flex-shrink-0 btn btn-sm btn-primary px-3 border-end" style="border-radius: 30px 30px 0 30px;">Catalogue 2025-2026</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Categories Start -->
+
+
+   <!-- Actualités Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+            <h6 class="section-title bg-white text-center text-primary px-3">Actualités</h6>
+            <h1 class="mb-5">Les dernières Actualités</h1>
+        </div>
+        <div class="row g-4">
+            {% for article in dernier_articles %}
+            <div class="col-lg-4 col-md-6 mb-4 wow fadeInUp" data-wow-delay="{{ forloop.counter|divisibleby:'3'|yesno:'0.3,0.1' }}s">
+                <div class="course-item bg-light h-100">
+                    <!-- Image -->
+                    <div class="position-relative overflow-hidden">
+                        {% if article.image %}
+                        <img class="img-fluid w-100" src="{{ article.image.url }}" alt="{{ article.titre }}" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                        <img class="img-fluid w-100" src="{% static 'img/default-article.jpg' %}" alt="Image par défaut" style="height: 200px; object-fit: cover;">
+                        {% endif %}
+                        <div class="w-100 d-flex justify-content-center position-absolute bottom-0 start-0 mb-4">
+                            <a href="{% url 'articles' article.slug %}" class="flex-shrink-0 btn btn-sm btn-primary px-3" style="border-radius: 30px;">
+                                Lire la suite
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Contenu -->
+                    <div class="p-4">
+                        <h5 class="mb-3">{{ article.titre|truncatechars:50 }}</h5>
+                        <p>{{ article.contenu|safe|truncatewords:9 }}</p>
+                    </div>
+                    
+                    <!-- Métadonnées -->
+                    <div class="d-flex border-top small">
+                        <span class="flex-fill text-center border-end py-2">
+                            <i class="fa fa-user-tie text-primary me-1"></i>{{ article.auteur.username }}
+                        </span>
+                        <span class="flex-fill text-center border-end py-2">
+                            <i class="fa fa-calendar text-primary me-1"></i>{{ article.date_publication|date:"d/m/Y" }}
+                        </span>
+                        <span class="flex-fill text-center py-2">
+                            <i class="fa fa-eye text-primary me-1"></i>{{ article.vues }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<!-- Actualités End -->
+    <!-- Team Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+                <h6 class="section-title bg-white text-center text-primary px-3">Equipe</h6>
+                <h1 class="mb-5">Rencontrez notre équipe</h1>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="team-item bg-light">
+                        <div class="overflow-hidden">
+                            <img class="img-fluid" src="{% static 'img/Edoe_Djimitri.png'%}" alt="">
+                        </div>
+                        <div class="position-relative d-flex justify-content-center" style="margin-top: -23px;">
+                            <div class="bg-light d-flex justify-content-center pt-2 px-1">
+                                <a class="btn btn-sm-square btn-primary mx-1" href=""><i class="fab fa-facebook-f"></i></a>
+                                <a class="btn btn-sm-square btn-primary mx-1" href=""><i class="fab fa-twitter"></i></a>
+                                <a class="btn btn-sm-square btn-primary mx-1" href=""><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                        <div class="text-center p-4">
+                            <h5 class="mb-0">Edoe Djimitri Agbodjan</h5>
+                            <small>Coordonnateur</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="team-item bg-light">
+                        <div class="overflow-hidden">
+                            <img class="img-fluid" src="{% static 'img/Amos.jpg'%}" alt="">
+                        </div>
+                        <div class="position-relative d-flex justify-content-center" style="margin-top: -23px;">
+                            <div class="bg-light d-flex justify-content-center pt-2 px-1">
+                                <a class="btn btn-sm-square btn-primary mx-1" href=""><i class="fab fa-facebook-f"></i></a>
+                                <a class="btn btn-sm-square btn-primary mx-1" href=""><i class="fab fa-twitter"></i></a>
+                                <a class="btn btn-sm-square btn-primary mx-1" href=""><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                        <div class="text-center p-4">
+                            <h5 class="mb-0">Amos Menard</h5>
+                            <small>Coordonnateur Adjoint</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="team-item bg-light">
+                        <div class="overflow-hidden">
+                            <img class="img-fluid" src="{% static 'img/Doudou-Ndiaye.jpg'%}" alt="">
+                        </div>
+                        <div class="position-relative d-flex justify-content-center" style="margin-top: -23px;">
+                            <div class="bg-light d-flex justify-content-center pt-2 px-1">
+                                <a class="btn btn-sm-square btn-primary mx-1" href=""><i class="fab fa-facebook-f"></i></a>
+                                <a class="btn btn-sm-square btn-primary mx-1" href=""><i class="fab fa-twitter"></i></a>
+                                <a class="btn btn-sm-square btn-primary mx-1" href=""><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                        <div class="text-center p-4">
+                            <h5 class="mb-0">Doudou Ndiaye</h5>
+                            <small>Chargé de communication ...</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.7s">
+                    <div class="team-item bg-light">
+                        <div class="overflow-hidden">
+                            <img class="img-fluid" src="{% static 'img/Babatounde.png'%}" alt="">
+                        </div>
+                        <div class="position-relative d-flex justify-content-center" style="margin-top: -23px;">
+                            <div class="bg-light d-flex justify-content-center pt-2 px-1">
+                                <a class="btn btn-sm-square btn-primary mx-1" href=""><i class="fab fa-facebook-f"></i></a>
+                                <a class="btn btn-sm-square btn-primary mx-1" href=""><i class="fab fa-twitter"></i></a>
+                                <a class="btn btn-sm-square btn-primary mx-1" href=""><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                        <div class="text-center p-4">
+                            <h5 class="mb-0">Babatounde Jerome AGUE</h5>
+                            <small>Chargé de Programme</small>
+                        </div>
+                    </div>
+                </div>
+                 <div class="row g-3">
+                    <div class="col-lg-10 col-md-12">
+                    
+                    </div>
+                    <div class="col-lg-2 col-md-12">
+                        <div class="w-100  justify-content-right position-relative bottom-0 start-0 mb-4">
+                        <a href="{% url 'equipe' %}" class="flex-shrink-0 btn btn-sm btn-primary px-3 border-end" style="border-radius: 30px 30px 0 30px;">Lire la suite</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+    </div>
+    <!-- Team End -->
+
+
+    <!-- Testimonial Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="text-center">
+                <h6 class="section-title bg-white text-center text-primary px-3">Les Partenaires</h6>
+                <h1 class="mb-5">Nos principaux Partenaires</h1>
+            </div>
+           
+        </div>
+    </div>
+        <div class="container-xxl py-5">
+        <div class="col-lg-12 col-md-6">
+            <h4 class="text-white mb-3">Nos principaux Partenaires</h4>
+                <div class="row g-2 pt-2">
+                    <div class="col-2">
+                        <img class="border rounded- p-2 mx-auto mb-3" src="{% static 'img/WBG.jpeg'%}" style="width: 200px; height: 160px;">
+                    </div>
+                    <div class="col-2">
+                        <img class="border rounded- p-2 mx-auto mb-3" src="{% static 'img/IEG.png'%}" style="width: 200px; height: 160px;">
+                    </div>
+                    <div class="col-2">
+                        <img class="border rounded- p-2 mx-auto mb-3" src="{% static 'img/bad.png'%}" style="width: 200px; height: 160px;">
+                    </div>
+                    <div class="col-2">
+                        <img class="border rounded- p-2 mx-auto mb-3" src="{% static 'img/GEI_logo.jpg'%}" style="width: 200px; height: 160px;">
+                    </div>
+                    <div class="col-2">
+                        <img class="border rounded- p-2 mx-auto mb-3" src="{% static 'img/ford_foundation.jpg'%}" style="width: 200px; height: 160px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+      <!-- Testimonial End-->
+ </body>       
+{% include "footer.html" %}
+</html>
+
+<!-- jQuery -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<!-- Owl Carousel JS -->
+ <link href="{% static 'lib/owlcarousel/owl.carousel.min.js' %}" rel="stylesheet">
+
+ {% endblock %}

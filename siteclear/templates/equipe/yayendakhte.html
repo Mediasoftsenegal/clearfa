@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% load static %}
+ {% block content %}
+  <!-- Header Start -->
+    <div class="container-fluid bg-primary py-5 mb-5 page-header">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1 class="display-3 text-white animated slideInDown">Equipe</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center">
+                            <li class="breadcrumb-item"><a class="text-white" href="#">Accueil</a></li>
+                            <li class="breadcrumb-item text-white active" aria-current="page">Equipe</li>
+                            <li class="breadcrumb-item text-white active" aria-current="page">Yaye Ndakhté DIOP</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Header End -->
+    <!-- Appui Start - -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="img-fluid position-absolute w-150 h-125" src="{% static 'img/Yaye_Ndakhte.jpg' %}" alt="" style="object-fit: cover;">
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <br><br><h6 class="section-title bg-white text-start text-primary pe-3">Assistante administrative</h6>
+                    <p class="mb-4" align="justify"><br><br>Mme Diop est une assistante administrative expérimentée. Titulaire d’un Bac +4 en Droit et Administration Publique à l’Université Cheikh Anta Diop de Dakar, elle cumule plus de six (06) ans d’expérience en gestion administrative au sein d’organisations nationales et internationales. Grâce à son expertise en gestion administrative et financière, Yaye Ndakhté Diop assure avec rigueur et efficacité le suivi des processus organisationnels et le traitement des tâches essentielles au bon fonctionnement des structures dans lesquelles elle évolue. <br><br>En complément de son parcours académique, elle a suivi une formation en gestion de la relation client, renforçant ainsi ses compétences en communication et en gestion des interactions professionnelles. Dotée d’un excellent sens de l’organisation et d’une grande capacité d’adaptation, elle met son savoir-faire au service de missions nécessitant précision, réactivité et professionnalisme.</p>
+                  <div class="w-100  justify-content-center position-relative bottom-0 start-0 mb-4">
+                        <a href="{% url 'equipe' %}" class="flex-shrink-0 btn btn-sm btn-primary px-3 border-end" style="border-radius: 30px 30px 0 30px;">Equipe</a>
+                    </div>
+                </div>
+                
+
+            </div>
+               
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- Appui End -->
+ {% include "footer.html" %}
+</body>
+
+</html>
+ {% endblock content %}

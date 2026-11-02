@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% load static %}
+ {% block content %}
+  <!-- Header Start -->
+    <div class="container-fluid bg-primary py-5 mb-5 page-header">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1 class="display-3 text-white animated slideInDown">Equipe</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center">
+                            <li class="breadcrumb-item"><a class="text-white" href="#">Accueil</a></li>
+                            <li class="breadcrumb-item text-white active" aria-current="page">Equipe</li>
+                            <li class="breadcrumb-item text-white active" aria-current="page">Nassibou BASSONGUI</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Header End -->
+    <!-- Appui Start - -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="img-fluid position-absolute w-150 h-125" src="{% static 'img/NASSIBOU.png' %}" alt="" style="object-fit: cover;">
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                   <BR><br></BR> <h6 class="section-title bg-white text-start text-primary pe-3">Associé de recherche</h6>
+                    <p class="mb-4" align="justify"><br><br>Ingénieur Statisticien-Economiste (ENSPD, Bénin) et du PTCI). Doctorant en Economie à (Université d’Abomey-Calavi) et titulaire d’un Master en Développement (spécialité Management de Projets, Université Senghor, Egypte), M. Nassibou Bassongui a été research fellow de la Demographic and Health Surveys (DHS, USAID) et assistant de recherche et d’enseignement au Laboratoire d’Economie des Systèmes Socio-Ecologiques et de la Population et au Laboratoire d’Economie Publique de l’Université d’Abomey-Calavi, <br><br> Il a participé à plusieurs études au niveau plusieurs ministères au Bénin (Plan et développement ; Agriculture, Elevage et Pêche ; Industrie et Commerce) et pour la BAD. Il est auteur et coauteur de plusieurs articles scientifiques (domaines : économie publique, politique monétaire, politique fiscale, qualité institutionnelle, migration, genre, pauvreté et inégalités, énergie, environnement, santé...)</p>
+                  <div class="w-100  justify-content-center position-relative bottom-0 start-0 mb-4">
+                        <a href="{% url 'equipe' %}" class="flex-shrink-0 btn btn-sm btn-primary px-3 border-end" style="border-radius: 30px 30px 0 30px;">Equipe</a>
+                    </div>
+                </div>
+                
+
+            </div>
+               
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- Appui End -->
+ {% include "footer.html" %}
+</body>
+
+</html>
+ {% endblock content %}

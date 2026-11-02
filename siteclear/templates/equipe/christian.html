@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% load static %}
+ {% block content %}
+  <!-- Header Start -->
+    <div class="container-fluid bg-primary py-5 mb-5 page-header">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1 class="display-3 text-white animated slideInDown">Equipe</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center">
+                            <li class="breadcrumb-item"><a class="text-white" href="#">Accueil</a></li>
+                            <li class="breadcrumb-item text-white active" aria-current="page">Equipe</li>
+                            <li class="breadcrumb-item text-white active" aria-current="page">Christian Valentin THIEMON</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Header End -->
+    <!-- Appui Start - -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="img-fluid position-absolute w-150 h-125" src="{% static 'img/val.png' %}" alt="" style="object-fit: cover;">
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <br><br><h6 class="section-title bg-white text-start text-primary pe-3">Responsable Administratif et Financier</h6>
+                    <p class="mb-4" align="justify"><br><br>M. THIEMON est expert en gestion comptable et financière de projets de développement. Fort de plus de 18 ans d'expérience, il a travaillé sur des programmes financés par la Banque mondiale et d'autres bailleurs. Ses compétences clés incluent la gestion de la comptabilité, le suivi budgétaire, l'audit, et la production de rapports et états financiers. <br><br>Il possède une solide formation académique avec des diplômes en finances, audit, en techniques comptables et fiscales, et poursuit actuellement le DESCOGEF au CESAG.</p><br><br>
+                  <div class="w-100  justify-content-center position-relative bottom-0 start-0 mb-4">
+                        <a href="{% url 'equipe' %}" class="flex-shrink-0 btn btn-sm btn-primary px-3 border-end" style="border-radius: 30px 30px 0 30px;">Equipe</a>
+                    </div>
+                </div>
+                
+
+            </div>
+               
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- Appui End -->
+ {% include "footer.html" %}
+</body>
+
+</html>
+ {% endblock content %}

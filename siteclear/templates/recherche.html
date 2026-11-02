@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% load static %}
+ {% block content %}
+    <!-- Header Start -->
+    <div class="container-fluid bg-primary py-5 mb-5 page-header">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1 class="display-3 text-white animated slideInDown">Recherche appliquée et développement des connaissances.</h1>
+                     <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center">
+                          <li class="breadcrumb-item"><a class="text-white" href="{% url 'accueil' %}">Accueil</a></li>
+                          <li class="breadcrumb-item text-white active" aria-current="page"><a class="text-white" href="{% url 'appui' %}">Appui</a></li>
+                          <li class="breadcrumb-item text-white active" aria-current="page"><a class="text-white" href="{% url 'renforcement' %}">Renforcement </a></li>
+                          <li class="breadcrumb-item text-white active" aria-current="page"><a class="text-white" href="{% url 'recherche' %}">Recherche </a></li>
+                          <li class="breadcrumb-item text-white active" aria-current="page"><a class="text-white" href="{% url 'promotion' %}">Promotion  </a></li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Header End -->
+    <!-- About Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="img-fluid position-absolute w-150 h-125" src="{% static 'img/cesag.jpg' %}" alt="" style="object-fit: cover;">
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <h6 class="section-title bg-white text-start text-primary pe-3">Que visons-nous ?</h6><br> <br>
+                  
+                  
+                        <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i> Produire des connaissances validées par la communauté scientifique.</p>
+<br>                
+                        <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i> Rendre disponibles des documents techniques et de sensibilisation.</p>
+                         <br>
+                </div>
+                 <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <h6 class="section-title bg-white text-start text-primary pe-3">Que faisons-nous ?</h6> <br><br>
+                    
+                    <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i> Codification et archivage des connaissances.</p>
+                         <br>
+                   <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i> Production d’ouvrages et outils (guides, boîtes à outils, notes méthodologiques).</p>
+                         <br>
+                    <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i> Études et recherches appliquées</p>
+                         <br>
+                </div>    
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="img-fluid position-absolute w-150 h-125" src="{% static 'img/rech02.jpg' %}" alt="" style="object-fit: cover;">
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                   <h1 class="mb-4">Quelques réalisations récentes</h1>
+                    <p class="mb-4" align="justify">         
+                        <p class="mb-0"><i class="fa fa-copy text-primary me-2"></i> <b> Burkina Faso (2023-2024) :</b> Évaluation du programme PROMESSE-FP (éducation financière des jeunes filles et femmes) avec AFLATOUN ; publication d’articles scientifiques dans l’African Evaluation Journal
+                        </p><br>
+                        <p class="mb-0"><i class="fa fa-copy text-primary me-2"></i><b> Madagascar (2023-2024) : </b>Production de méta-synthèses sectorielles sur 26 évaluations, avec formation d’évaluateurs émergents
+                       </p><br>
+                        <p class="mb-0"><i class="fa fa-copy text-primary me-2"></i> <b>Observatoire de l’évaluation (2023) :</b> Lancement d’une plateforme inédite pour suivre l’état des systèmes d’évaluation en Afrique francophone
+                        </p>
+                </div>
+                 <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="img-fluid position-absolute w-250 h-250" src="{% static 'img/rech03.jpg'' %}" alt="" style="object-fit: cover;">
+                    </div>
+                </div>
+            </div>
+            </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- About End -->
+        
+        
+{% include "footer.html" %}
+</body>
+
+</html>
+ {% endblock content %}

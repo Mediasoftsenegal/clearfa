@@ -1,0 +1,341 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- Header Start -->
+<div class="container-fluid bg-primary py-5 mb-5 page-header">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 text-center">
+                <h1 class="display-4 text-white animated slideInDown">Détail de la formation</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center mb-0">
+                        <li class="breadcrumb-item"><a class="text-white" href="{% url 'accueil' %}">Accueil</a></li>
+                        <li class="breadcrumb-item"><a class="text-white" href="{% url 'catalogue' %}">Formations</a></li>
+                        <li class="breadcrumb-item text-white-50 active" aria-current="page">{{ formation.nom_formation }}</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Header End -->
+
+<!-- Détails Formation Start -->
+<div class="container-fluid py-1 formation-detail-page">
+    <div class="container">
+        <div class="row">
+            <!-- Colonne principale -->
+            <div class="col-lg-8">
+                <!-- En-tête -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3 flex-wrap gap-2">
+                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                <span class="badge formation-type-badge"
+                                      style="background-color: {{ formation.type.couleur|default:'#0d6efd' }};">
+                                    {{ formation.type }}
+                                </span>
+                                {% if formation.categorie_formation %}
+                                <span class="formation-categorie-tag formation-categorie-tag--inline formation-categorie-{{ formation.categorie_formation|slugify }}">
+                                    {{ formation.categorie_formation }}
+                                </span>
+                                {% endif %}
+                            </div>
+                            <small class="text-muted">
+                                <i class="fas fa-sync-alt"></i>
+                                Mise à jour : {{ formation.date_mise_a_jour|date:"d/m/Y" }}
+                            </small>
+                        </div>
+
+                        <h1 class="h2 mb-3">{{ formation.nom_formation }}</h1>
+
+                        <ul class="formation-meta list-unstyled mb-0 d-flex flex-wrap gap-4">
+                            <li><i class="fas fa-calendar-alt"></i> {{ formation.periode }}</li>
+                            <li><i class="fas fa-map-marker-alt"></i> {{ formation.lieu }}</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Image principale -->
+                {% if formation.img_formation %}
+                <div class="card mb-4 formation-detail-image-card">
+                    <a href="#" class="image-link-modal"
+                       data-image="{{ formation.img_formation.url }}"
+                       data-title="{{ formation.nom_formation }}">
+                        <img src="{{ formation.img_formation.url }}"
+                             class="img-fluid w-100 formation-detail-image"
+                             alt="{{ formation.nom_formation }}">
+                        <span class="image-overlay"><i class="fas fa-search-plus"></i></span>
+                    </a>
+                </div>
+                {% endif %}
+
+                <!-- Description -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h3 class="h5 mb-0"><i class="fas fa-file-alt me-2"></i>Description</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="formation-description">
+                            {{ formation.description|safe }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Informations détaillées -->
+                <div class="row">
+                    <!-- Durées -->
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100">
+                            <div class="card-header">
+                                <h4 class="h6 mb-0"><i class="fas fa-clock me-2"></i>Durées</h4>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled mb-0">
+                                    {% if formation.duree_presentielle %}
+                                    <li class="mb-2">
+                                        <i class="fas fa-user-friends text-primary me-2"></i>
+                                        <strong>Présentiel :</strong> {{ formation.duree_presentielle }}
+                                    </li>
+                                    {% endif %}
+                                    {% if formation.duree_en_ligne %}
+                                    <li class="mb-0">
+                                        <i class="fas fa-laptop text-primary me-2"></i>
+                                        <strong>En ligne :</strong> {{ formation.duree_en_ligne }}
+                                    </li>
+                                    {% endif %}
+                                    {% if not formation.duree_presentielle and not formation.duree_en_ligne %}
+                                    <li class="text-muted mb-0">Non précisé</li>
+                                    {% endif %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarifs -->
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100">
+                            <div class="card-header">
+                                <h4 class="h6 mb-0"><i class="fas fa-tag me-2"></i>Tarifs</h4>
+                            </div>
+                            <div class="card-body">
+                                <div class="text-center">
+                                    {% if formation.tarif_presentiel %}
+                                    <div class="mb-3">
+                                        <h5 class="text-primary mb-0">{{ formation.tarif_presentiel }} F CFA</h5>
+                                        <small class="text-muted">Présentiel</small>
+                                    </div>
+                                    {% endif %}
+                                    {% if formation.tarif_ligne %}
+                                    <div>
+                                        <h5 class="text-primary mb-0">{{ formation.tarif_ligne }} F CFA</h5>
+                                        <small class="text-muted">En ligne</small>
+                                    </div>
+                                    {% endif %}
+                                    {% if not formation.tarif_presentiel and not formation.tarif_ligne %}
+                                    <p class="text-muted mb-0">Sur demande</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <!-- Actions -->
+                <div class="card mb-4">
+                    <div class="card-header bg-warning text-white">
+                        <h3 class="h5 mb-0"><i class="fas fa-rocket me-2"></i>Actions</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <a href="{% url 'catalogue' %}" class="btn btn-outline-success">
+                                <i class="fas fa-arrow-left me-2"></i>Retour au catalogue
+                            </a>
+                            <button class="btn btn-outline-secondary" onclick="window.print()">
+                                <i class="fas fa-print me-2"></i>Imprimer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Informations rapides -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h3 class="h5 mb-0"><i class="fas fa-info-circle me-2"></i>Informations</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="small">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span>Type :</span>
+                                <span class="badge formation-type-badge"
+                                      style="background-color: {{ formation.type.couleur|default:'#0d6efd' }};">
+                                    {{ formation.type }}
+                                </span>
+                            </div>
+                            {% if formation.categorie_formation %}
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span>Catégorie :</span>
+                                <span class="formation-categorie-tag formation-categorie-tag--inline formation-categorie-{{ formation.categorie_formation|slugify }}">
+                                    {{ formation.categorie_formation }}
+                                </span>
+                            </div>
+                            {% endif %}
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Période :</span>
+                                <strong class="text-end">{{ formation.periode }}</strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-0">
+                                <span>Lieu :</span>
+                                <strong>{{ formation.lieu }}</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formations similaires -->
+                {% if formations_similaires %}
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="h5 mb-0"><i class="fas fa-random me-2"></i>Formations similaires</h3>
+                    </div>
+                    <div class="card-body">
+                        {% for similaire in formations_similaires %}
+                        <div class="d-flex mb-3 pb-3 border-bottom formation-similaire-item">
+                            {% if similaire.img_miniature %}
+                            <img src="{{ similaire.img_miniature.url }}"
+                                 class="rounded me-3"
+                                 alt="{{ similaire.nom_formation }}"
+                                 style="width: 64px; height: 64px; object-fit: cover;">
+                            {% else %}
+                            <div class="rounded me-3 bg-light d-flex align-items-center justify-content-center"
+                                 style="width: 64px; height: 64px;">
+                                <i class="fas fa-graduation-cap text-muted"></i>
+                            </div>
+                            {% endif %}
+                            <div>
+                                <h6 class="mb-1">
+                                    <a href="{{ similaire.get_absolute_url }}" class="text-decoration-none text-dark">
+                                        {{ similaire.nom_formation|truncatewords:6 }}
+                                    </a>
+                                </h6>
+                                <small class="text-muted">
+                                    <i class="fas fa-calendar-alt"></i> {{ similaire.periode }}
+                                </small>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Détails Formation End -->
+
+<!-- Modal image -->
+<div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="imageModalLabel">Image de la formation</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="modalImage" src="" class="img-fluid" alt="" style="max-height: 70vh;">
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .formation-detail-page .formation-type-badge {
+        display: inline-block;
+        color: #fff;
+        font-size: .72rem;
+        font-weight: 600;
+        padding: .3rem .6rem;
+        border-radius: 6px;
+    }
+
+    .formation-detail-page .formation-categorie-tag {
+        font-size: .72rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: .03em;
+        padding: .3rem .65rem;
+        border-radius: 999px;
+    }
+    .formation-detail-page .formation-categorie-tag--inline {
+        background: #fff;
+        border: 1px solid #e9ecef;
+    }
+    .formation-categorie-a-la-carte { border-left: 4px solid #0d6efd; }
+    .formation-categorie-sur-mesure { border-left: 4px solid #fd7e14; }
+
+    .formation-detail-page .formation-meta {
+        font-size: .9rem;
+        color: #6c757d;
+    }
+    .formation-detail-page .formation-meta i {
+        width: 18px;
+        color: #adb5bd;
+    }
+
+    .formation-detail-image-card {
+        position: relative;
+        border: none;
+        border-radius: 14px;
+        overflow: hidden;
+    }
+    .formation-detail-image {
+        max-height: 420px;
+        object-fit: cover;
+    }
+    .formation-detail-image-card .image-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0,0,0,0);
+        color: #fff;
+        font-size: 1.5rem;
+        opacity: 0;
+        transition: opacity .25s ease, background .25s ease;
+    }
+    .formation-detail-image-card a:hover .image-overlay {
+        opacity: 1;
+        background: rgba(0,0,0,.25);
+    }
+
+    .formation-similaire-item:last-child {
+        border-bottom: none !important;
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+    }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.image-link-modal').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+            e.preventDefault();
+            var imageUrl = this.getAttribute('data-image');
+            var imageTitle = this.getAttribute('data-title');
+            document.getElementById('modalImage').src = imageUrl;
+            document.getElementById('imageModalLabel').textContent = imageTitle;
+            var modal = new bootstrap.Modal(document.getElementById('imageModal'));
+            modal.show();
+        });
+    });
+});
+</script>
+
+{% include "footer.html" %}
+{% endblock content %}

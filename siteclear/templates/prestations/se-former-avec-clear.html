@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% load static %}
+ {% block content %}
+  <!-- Header Start -->
+    <div class="container-fluid bg-primary py-5 mb-5 page-header">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1 class="display-3 text-white animated slideInDown">Se former avec CLEAR FA</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center">
+                            <li class="breadcrumb-item"><a class="text-white" href="#">Accueil</a></li>
+                            <li class="breadcrumb-item text-white active" aria-current="page">Prestations</li>
+                            <li class="breadcrumb-item text-white active" aria-current="page">Se former avec CLEAR FA</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Header End -->
+    <!-- se former Start - -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-6 col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
+                   <div class="position-relative h-100">
+                        <img class="img-fluid position-absolute w-300 h-300" src="{% static 'img/cesag.jpg' %}" alt="" style="object-fit: cover;">
+                    </div>
+                </div>                
+                <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="service-item text-center pt-3">
+                        <div class="p-4">
+                            <i class="fa fa-3x fa-home text-primary mb-4"></i>
+                            <h5 class="mb-3">Formations à la carte</h5>
+                            <p align="justify">Le centre a développé une diversité des programmes de formation (basique et de niveau avancé) en suivi et évaluation et ses domaines connexes. ...</p>
+                             <img class="border rounded- p-2 mx-auto mb-3" src="{% static 'img/affiche-formations-en-ligne-clear-21062024-1536x1280.jpg' %}" 
+                             style="width: 280px; height: 280px;">
+                  
+                        </div>               
+                            <a href="{% url 'formation-en-ligne' %}" 
+                            class="flex-shrink-0 btn btn-sm btn-primary px-3"
+                            style="border-radius: 30px;">
+                            Lire la suite
+                             </a>       
+                    </div>
+                  
+                </div>
+                <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.7s">
+                    <div class="service-item text-center pt-3">
+                        <div class="p-4">
+                            <i class="fa fa-3x fa-book-open text-primary mb-4"></i>
+                            <h5 class="mb-3">Formations sur mesure</h5>
+                             <p align="justify">Grâce à son réseau international d’experts et ses nombreuses années d’expérience en matière d’appui conseil et assistance technique aux institutions ...</p>
+                            <img class="border rounded- p-2 mx-auto mb-3" src="{% static 'img/FORM01.png' %}" 
+                             style="width: 280px; height: 280px;">
+                             
+                        </div>
+                         <a href="{% url 'formation-en-presentielle' %}" 
+                            class="flex-shrink-0 btn btn-sm btn-primary px-3"
+                            style="border-radius: 30px;">
+                            Lire la suite
+                             </a>    
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Testimonial Start -->
+    <div class="container-xxl py-5 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="container">
+            <div class="text-center">
+                <h6 class="section-title bg-white text-center text-primary px-3">Témoignages</h6>
+                <h1 class="mb-5"> de nos participants</h1>
+           
+            <div class="owl-carousel testimonial-carousel position-relative">
+                <div class="testimonial-item text-center"><br>
+                    <img class="border rounded-circle p-2 mx-auto mb-3" src="{% static 'img/Icone_homme.png' %}" style="width: 80px; height: 80px;">
+                    <h4 class="text-white mb-3">Mr Lamine Fall</h4>
+                    <p class="mb-2">Séminaire en Evaluation d’Impact en Afrique francophone (SEIMAF)</p>
+                    <div class="testimonial-text bg-light text-center p-4">
+                    <p class="mb-0">Une très belle expérience et surtout l'acquisition de nouvelles connaissance en suivi et évaluation en Afrique.</p>
+                    </div>
+                </div>
+                <div class="testimonial-item text-center"><br>
+                    <img class="border rounded-circle p-2 mx-auto mb-3" src="{% static 'img/Icone_femme.png' %}" style="width: 80px; height: 80px;">
+                    <h4 class="text-white mb-3">Mme Angelique OUATTARA </h4>
+                    <p>Programme et Budgétisation axée sur la Performance en Afrique francophone (BAPAF)</p>
+                    <div class="testimonial-text bg-light text-center p-4">
+                    <p class="mb-0">J'ai trouvé très intéressant les méthodes que nous ont transmis les formateurs du CLEAR lors du séminaire BAPAF</p>
+                    </div>
+                </div>
+                <div class="testimonial-item text-center"><br>
+                    <img class="border rounded-circle p-2 mx-auto mb-3" src="{% static 'img/Icone_femme.png' %}" style="width: 80px; height: 80px;">
+                    <h4 class="text-white mb-3">Mme Hadiza MOUSSA-SALEY</h4>
+                    <p> Coordonnatrice des séminaires de formation en Suivi et Evaluation thématiques</p>
+                    <div class="testimonial-text bg-light text-center p-4">
+                    <p class="mb-0">La formation que le CLEAR FA propose est concise, claire et surtout bourrée d'astuces à mettre en pratique notamment pour les professionnels.</p>
+                    </div>
+                </div>
+            </div>
+             </div>
+        </div>
+    </div>
+    <!-- Testimonial End -->
+    <!-- se former End -->
+ {% include "footer.html" %}
+</body>
+
+</html>
+ {% endblock content %}

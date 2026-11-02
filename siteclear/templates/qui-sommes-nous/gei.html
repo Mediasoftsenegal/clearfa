@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% load static %}
+ {% block content %}
+  <!-- Header Start -->
+    <div class="container-fluid bg-primary py-5 mb-5 page-header">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1 class="display-3 text-white animated slideInDown">Global Evaluation Initiative</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center">
+                            <li class="breadcrumb-item"><a class="text-white" href="#">Accueil</a></li>
+                            <li class="breadcrumb-item text-white active" aria-current="page">Qui sommes-nous?</li>
+                            <li class="breadcrumb-item text-white active" aria-current="page">Global Evaluation Initiative</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Header End -->
+    <!-- GEI Start - -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="img-fluid position-absolute w-150 h-125" src="{% static 'img/GEI.jpg' %}" alt="" style="object-fit: cover;">
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <h1 class="mb-4">Présentation du Global Evaluation Initiative</h1>
+                    <h2 class="mb-4">Initiative mondiale d’évaluation</h2>
+                    <p class="mb-4" align="justify">La Global Evaluation Initiative (GEI) est un partenariat mondial inclusif engagé dans le développement de cadres et de capacités durables de suivi et d’évaluation (S&E) appartenant aux pays afin de promouvoir l’utilisation de preuves dans la prise de décision publique, d’améliorer la responsabilité et d’obtenir de meilleurs résultats. <br><br>
+                    Nous pensons que de meilleures preuves contribuent à de meilleures politiques et, en fin de compte, à de meilleures vies. À l’échelle mondiale, 91 % des stratégies nationales de développement des pays — approuvées depuis 2015 — font référence à l’agenda 2030 et aux Objectifs de développement durable (ODD) ; cependant, selon le Partenariat mondial pour une coopération efficace pour le développement, seulement 35 pour cent d’entre eux disposent de données et de systèmes fiables pour suivre les progrès de leurs politiques et programmes. 
+                </div>    
+                <div class="col-lg-12 wow fadeInUp" data-wow-delay="0.3s"></div>
+                    En réponse à cette lacune mondiale dans les systèmes et les capacités de S&E, GEI est un partenariat innovant qui rassemble une coalition large et diversifiée de gouvernements, d’organisations de développement (inter)nationales et locales et d’experts en S&E pour mettre en commun des ressources financières et techniques pour coordonner et étendre Les efforts de S&E à l’échelle mondiale.
+                    <br><br>                   
+                    « Aucune institution n’a les ressources nécessaires pour combler les lacunes mondiales actuelles en matière de capacité de suivi et d’évaluation. Répondre à l’ampleur des besoins nécessitera des efforts coordonnés par de larges coalitions et GEI est un pas dans cette direction, fournissant une base sur laquelle on peut s’appuyer. « 
+                    </p>
+                    <h2 class="mb-4"> Alison Evans, Vice-présidente de la Banque mondiale
+                    et Directrice générale du Groupe d’évaluation indépendant</h2> 
+
+                    <p class="mb-4">La pandémie de coronavirus a accru la demande mondiale de cadres de S&E plus solides, en particulier dans les pays en développement où les systèmes et les capacités de S&E restent faibles. « Reconstruire en mieux » après les crises nécessite de renforcer la capacité des gouvernements à collecter, analyser et utiliser les données dans la prise de décision. GEI répondra à ce besoin croissant et urgent d’une utilisation rapide et fiable des preuves dans la prise de décision par les moyens suivants :</p>
+                    <ul>
+                        <li>Coordonner et étendre les programmes de développement des capacités d’évaluation (DPE)
+                        Aider les pays à mettre en place et à renforcer des cadres et des capacités de S&E qui encouragent des processus décisionnels mieux informés
+                        </li>
+                        <li>
+                         Catalyser des partenariats stratégiques grâce à la convocation d’acteurs et d’experts en S&E
+                        Tirer parti des connaissances locales, régionales et mondiales pour fournir des solutions de S&E efficaces et contextuellement pertinentes   
+                        </li>
+                        <li>
+                         Grâce à nos efforts combinés, nous contribuerons à des interventions politiques plus pertinentes et plus efficaces, à des réponses meilleures et plus rapides aux chocs et, en fin de compte, à améliorer les progrès vers les objectifs de développement national des pays et les ODD.   
+                        </li>
+                    </ul>
+            </div>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GEI End -->
+ {% include "footer.html" %}
+</body>
+
+</html>
+ {% endblock content %}

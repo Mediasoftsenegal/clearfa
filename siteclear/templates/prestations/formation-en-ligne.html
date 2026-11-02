@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% load static %}
+ {% block content %}
+  <!-- Header Start -->
+    <div class="container-fluid bg-primary py-5 mb-5 page-header">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1 class="display-3 text-white animated slideInDown">Se former avec CLEAR FA</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center">
+                            <li class="breadcrumb-item"><a class="text-white" href="#">Accueil</a></li>
+                            <li class="breadcrumb-item text-white active" aria-current="page">Prestations</li>
+                            <li class="breadcrumb-item text-white active" aria-current="page">Se former avec CLEAR FA</li>
+                            <li class="breadcrumb-item text-white active" aria-current="page">Formations à la carte</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Header End -->
+    <!-- se former Start - -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="img-fluid position-absolute w-100 h-100"  src="{% static 'img/affiche-formations-en-ligne-clear-21062024-1536x1280.jpg' %}"  alt="" style="object-fit: cover;">
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <a href="../se-former-avec-clear"><h6 class="section-title bg-white text-start text-primary pe-3">Se former avec CLEAR FA
+</h6></a> 
+                    <h1 class="mb-4">Formations à la carte</h1>
+                    <p class="mb-4">Le centre a développé une diversité des programmes de formation (basique et de niveau avancé) en suivi et évaluation et ses domaines connexes.</p>
+                    <p class="mb-4">Il s’agit de formations qualifiantes, conçues selon une approche extrêmement rigoureuse incluant le développement ou l’adaptation de matériaux et la contextualisation par des études de cas inspirés d’expériences de terrain en milieu africain, la formation de formateurs, le déploiement pilote, l’actualisation de la valise pédagogique et la stabilisation selon les standards internationaux.</p>
+
+                     <p class="mb-4"> </p>Cette démarche en quatre étapes garantit la qualité des prestations du centre.</p>
+                    <div class="w-100  justify-content-center position-relative bottom-0 start-0 mb-4">
+                        <a href=": https://drive.google.com/file/d/1ABlnFMPrTefki-Ean3tr5QZkXSxSPqZy/view?usp=drive_link" target="_blank" class="flex-shrink-0 btn btn-sm btn-primary px-3 border-end" style="border-radius: 30px 30px 0 30px;">Lien d'inscription</a>
+                    </div>
+                  
+                    <br>
+                     <div class="w-100  justify-content-center position-relative bottom-0 start-0 mb-4">
+                        <a href="https://drive.google.com/file/d/1ABlnFMPrTefki-Ean3tr5QZkXSxSPqZy/view?usp=drive_link" target="_blank" class="flex-shrink-0 btn btn-sm btn-success px-3 border-end" style="border-radius: 30px 30px 0 30px;">Catalogue</a>
+                    </div>
+                </div>
+                   
+            </div>
+        </div>
+    </div>
+   
+    <!-- se former End -->
+ {% include "footer.html" %}
+</body>
+
+</html>
+ {% endblock content %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% load static %}
+ {% block content %}
+    <!-- Header Start -->
+    <div class="container-fluid bg-primary py-5 mb-5 page-header">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1 class="display-3 text-white animated slideInDown">Renforcement des capacités individuelles par la formation</h1>
+                   <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center">
+                          <li class="breadcrumb-item"><a class="text-white" href="{% url 'accueil' %}">Accueil</a></li>
+                          <li class="breadcrumb-item text-white active" aria-current="page"><a class="text-white" href="{% url 'appui' %}">Appui</a></li>
+                          <li class="breadcrumb-item text-white active" aria-current="page"><a class="text-white" href="{% url 'renforcement' %}">Renforcement </a></li>
+                          <li class="breadcrumb-item text-white active" aria-current="page"><a class="text-white" href="{% url 'recherche' %}">Recherche </a></li>
+                          <li class="breadcrumb-item text-white active" aria-current="page"><a class="text-white" href="{% url 'promotion' %}">Promotion </a></li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Header End -->
+    <!-- About Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="img-fluid position-absolute w-150 h-125" src="{% static 'img/renf01.jpg' %}" alt="" style="object-fit: cover;">
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <h6 class="section-title bg-white text-start text-primary pe-3">Que visons-nous ?</h6><br>
+                     <br>
+                    <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i> Répondre aux besoins de formation en S&E par des approches innovantes.</p><br>
+                    <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i> Renforcer durablement les capacités nationales.</p> <br> 
+                    <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i> Créer une masse critique de professionnels disponibles dans les pays.</p>   
+                </div>
+                 <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <h6 class="section-title bg-white text-start text-primary pe-3">Que faisons-nous ?</h6><br>
+                     <br>
+                    <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i> Formations de base et avancées en S&E.</p><br>
+                    <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i> Immersion et encadrement d’évaluateurs émergents.</p> <br> 
+                    <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i> Partenariats avec des universités et institutions nationales et internationales</p> <br>
+                    <h6 class="section-title bg-white text-start text-primary pe-3">Portefeuille de produits et services</h6><br>  <br>
+                    <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i> Formations courtes (à la carte, sur mesure, en ligne et présentiel).</p><br>
+                    <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i> Master en Évaluation des projets, programmes et politiques (CESAG, avec délocalisations prévues à Madagascar, Gabon et Togo).</p> <br> 
+                </div>    
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="img-fluid position-absolute w-150 h-125" src="{% static 'img/renf02.jpg' %}" alt="" style="object-fit: cover;">
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                   <h1 class="mb-4">Quelques réalisations récentes</h1>
+                    <p class="mb-4" align="justify">         
+                        <p class="mb-0"><i class="fa fa-copy text-primary me-2"></i><b>2023 : </b>Séminaire en évaluation d’impact en Afrique francophone (SEImAF) à Libreville, avec 11 participants (Gabon, Congo)
+                       </p><br>
+                        <p class="mb-0"><i class="fa fa-copy text-primary me-2"></i><b>2024 :</b> Formation de 31 formateurs béninois en évaluation des politiques publiques
+                       </p><br>
+                        <p class="mb-0"><i class="fa fa-copy text-primary me-2"></i><b>2024 : </b>156 participants formés sur les normes environnementales, sociales et climatiques (PESEC) dans 5 pays
+                        Rapport de gestion CLEAR FA 202… </p> <br>
+                        <p class="mb-0"><i class="fa fa-copy text-primary me-2"></i>Programme Jeunes Professionnels : 4 cohortes accueillies, offrant des stages d’immersion et de recherche appliquée
+                        </p>
+                    </p>
+                </div>
+                 <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="img-fluid position-absolute w-250 h-250" src="{% static 'img/renf03.jpg' %}" alt="" style="object-fit: cover;">
+                    </div>
+                </div>
+            </div>
+            </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- About End -->
+        
+        
+{% include "footer.html" %}
+</body>
+
+</html>
+ {% endblock content %}

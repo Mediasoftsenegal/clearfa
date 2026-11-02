@@ -1,0 +1,329 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- Header Start -->
+<div class="container-fluid bg-primary py-5 mb-5 page-header">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 text-center">
+                <h1 class="display-4 text-white animated slideInDown">Nos formations</h1>
+                <p class="text-white-50 col-lg-8 mx-auto mb-0">
+                    Des formations à la carte et sur mesure pour renforcer vos compétences
+                    et celles de votre organisation.
+                </p>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center mb-0">
+                        <li class="breadcrumb-item"><a class="text-white" href="{% url 'accueil' %}">Accueil</a></li>
+                        <li class="breadcrumb-item text-white-50 active" aria-current="page">Formations</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Header End -->
+
+<div class="container formations-page">
+
+    <!-- Barre de filtres -->
+    <form method="get" id="filter-form" class="formation-filters mb-5">
+        <div class="row g-2 align-items-center">
+            <div class="col-md-4">
+                <input type="text" name="search" class="form-control" placeholder="Rechercher une formation..."
+                       value="{{ request.GET.search }}">
+            </div>
+            <div class="col-md-3">
+                <select name="type" class="form-select">
+                    <option value="">Tous les types</option>
+                    {% for type in types_formation %}
+                        <option value="{{ type.id }}" {% if request.GET.type == type.id|stringformat:"i" %}selected{% endif %}>
+                            {{ type.type }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <select name="categorie" class="form-select">
+                    <option value="">Toutes les catégories</option>
+                    {% for categorie in categories_formation %}
+                        <option value="{{ categorie }}" {% if request.GET.categorie == categorie %}selected{% endif %}>
+                            {{ categorie }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-primary flex-grow-1">
+                    <i class="fas fa-search"></i>
+                </button>
+                <a href="{% url 'catalogue' %}" class="btn btn-outline-secondary" title="Réinitialiser">
+                    <i class="fas fa-times"></i>
+                </a>
+            </div>
+        </div>
+    </form>
+
+    <!-- Points forts -->
+    {% if points_forts %}
+    <section class="mb-5">
+        <h2 class="section-title mb-4">Points forts</h2>
+        <div class="row g-4">
+            {% for formation in points_forts %}
+                {% include "ressources/_formation_card.html" with formation=formation %}
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Toutes les formations -->
+    <section>
+        <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-2">
+            <h2 class="section-title mb-0">
+                Toutes les formations
+                <small class="text-muted fs-6">({{ total_formations }} au total)</small>
+            </h2>
+
+            <div class="dropdown">
+                <button class="btn btn-outline-secondary dropdown-toggle" type="button"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="fas fa-sort"></i> Trier par
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="?{% for key,value in request.GET.items %}{% if key != 'sort' %}{{ key }}={{ value }}&{% endif %}{% endfor %}sort=date">Plus récentes</a></li>
+                    <li><a class="dropdown-item" href="?{% for key,value in request.GET.items %}{% if key != 'sort' %}{{ key }}={{ value }}&{% endif %}{% endfor %}sort=debut">Date de début</a></li>
+                    <li><a class="dropdown-item" href="?{% for key,value in request.GET.items %}{% if key != 'sort' %}{{ key }}={{ value }}&{% endif %}{% endfor %}sort=nom">Ordre alphabétique</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            {% for formation in formations %}
+                {% include "ressources/_formation_card.html" with formation=formation %}
+            {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-info text-center">
+                        <i class="fas fa-info-circle fa-2x mb-3"></i>
+                        <h4>Aucune formation trouvée</h4>
+                        <p class="mb-0">Essayez de modifier vos critères de recherche ou
+                            <a href="{% url 'catalogue' %}">réinitialisez les filtres</a>.</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if is_paginated %}
+        <nav aria-label="Pagination" class="mt-5">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page=1{% for key,value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">
+                            <i class="fas fa-angle-double-left"></i>
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% for key,value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">
+                            <i class="fas fa-angle-left"></i>
+                        </a>
+                    </li>
+                {% endif %}
+
+                <li class="page-item active">
+                    <span class="page-link">Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}</span>
+                </li>
+
+                {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.next_page_number }}{% for key,value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">
+                            <i class="fas fa-angle-right"></i>
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}{% for key,value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">
+                            <i class="fas fa-angle-double-right"></i>
+                        </a>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+    </section>
+</div>
+
+<!-- Modal image -->
+<div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="imageModalLabel">Image de la formation</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="modalImage" src="" class="img-fluid" alt="" style="max-height: 70vh;">
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .formations-page .section-title {
+        font-weight: 700;
+        font-family: 'Nunito', sans-serif;
+        position: relative;
+        padding-bottom: .5rem;
+    }
+    .formations-page .section-title::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 48px;
+        height: 3px;
+        background-color: var(--bs-primary, #0d6efd);
+        border-radius: 2px;
+    }
+
+    .formation-filters {
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 1rem 1.25rem;
+    }
+
+    .formation-card-col {
+        width: 100%;
+        max-width: 100%;
+        flex: 0 0 100%;
+    }
+    @media (min-width: 768px) {
+        .formation-card-col { flex: 0 0 50%; max-width: 50%; }
+    }
+    @media (min-width: 992px) {
+        .formation-card-col { flex: 0 0 33.3333%; max-width: 33.3333%; }
+    }
+
+    .formation-card {
+        border: none;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0,0,0,.06);
+        transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .formation-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 28px rgba(0,0,0,.12);
+    }
+
+    .formation-card-image {
+        position: relative;
+        height: 200px;
+        overflow: hidden;
+        background: #eef1f5;
+    }
+    .formation-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform .4s ease;
+    }
+    .formation-card:hover .formation-image {
+        transform: scale(1.05);
+    }
+    .formation-image-placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        color: #b9c2cc;
+    }
+    .image-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0,0,0,0);
+        color: #fff;
+        opacity: 0;
+        transition: opacity .25s ease, background .25s ease;
+    }
+    .formation-card-image a:hover .image-overlay {
+        opacity: 1;
+        background: rgba(0,0,0,.25);
+    }
+
+    .formation-categorie-tag {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: #fff;
+        color: #212529;
+        font-size: .72rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: .03em;
+        padding: .3rem .65rem;
+        border-radius: 999px;
+        box-shadow: 0 2px 6px rgba(0,0,0,.15);
+    }
+    .formation-categorie-a-la-carte { border-left: 4px solid #0d6efd; }
+    .formation-categorie-sur-mesure { border-left: 4px solid #fd7e14; }
+
+    .formation-type-badge {
+        align-self: flex-start;
+        color: #fff;
+        font-size: .72rem;
+        font-weight: 600;
+        padding: .3rem .6rem;
+        border-radius: 6px;
+    }
+
+    .formation-title a {
+        color: #212529;
+        text-decoration: none;
+    }
+    .formation-title a:hover {
+        color: var(--bs-primary, #0d6efd);
+    }
+
+    .formation-meta {
+        font-size: .85rem;
+        color: #6c757d;
+    }
+    .formation-meta li {
+        margin-bottom: .25rem;
+    }
+    .formation-meta i {
+        width: 18px;
+        color: #adb5bd;
+    }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // Soumission automatique des filtres select
+    document.querySelectorAll('#filter-form select').forEach(function (select) {
+        select.addEventListener('change', function () {
+            document.getElementById('filter-form').submit();
+        });
+    });
+
+    // Modal image (Bootstrap 5)
+    document.querySelectorAll('.image-link-modal').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+            e.preventDefault();
+            var imageUrl = this.getAttribute('data-image');
+            var imageTitle = this.getAttribute('data-title');
+            document.getElementById('modalImage').src = imageUrl;
+            document.getElementById('imageModalLabel').textContent = imageTitle;
+            var modal = new bootstrap.Modal(document.getElementById('imageModal'));
+            modal.show();
+        });
+    });
+});
+</script>
+
+{% include "footer.html" %}
+{% endblock content %}
