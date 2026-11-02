@@ -1,0 +1,48 @@
+{% load static %}
+<div class="formation-card-col">
+    <div class="card h-100 formation-card">
+        <div class="formation-card-image">
+            {% if formation.img_miniature %}
+                <a href="#" class="image-link-modal"
+                   data-image="{% if formation.img_formation %}{{ formation.img_formation.url }}{% else %}{{ formation.img_miniature.url }}{% endif %}"
+                   data-title="{{ formation.nom_formation }}">
+                    <img src="{{ formation.img_miniature.url }}"
+                         class="formation-image"
+                         alt="{{ formation.nom_formation }}"
+                         loading="lazy">
+                    <span class="image-overlay"><i class="fas fa-search-plus"></i></span>
+                </a>
+            {% else %}
+                <div class="formation-image formation-image-placeholder">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+            {% endif %}
+
+            {% if formation.categorie_formation %}
+                <span class="formation-categorie-tag formation-categorie-{{ formation.categorie_formation|slugify }}">
+                    {{ formation.categorie_formation }}
+                </span>
+            {% endif %}
+        </div>
+
+        <div class="card-body d-flex flex-column">
+            <span class="badge formation-type-badge mb-2"
+                  style="background-color: {{ formation.type.couleur|default:'#0d6efd' }};">
+                {{ formation.type }}
+            </span>
+
+            <h3 class="formation-title h5">
+                <a href="{{ formation.get_absolute_url }}">{{ formation.nom_formation }}</a>
+            </h3>
+
+            <ul class="formation-meta list-unstyled mb-3">
+                <li><i class="fas fa-calendar-alt"></i> {{ formation.periode }}</li>
+                <li><i class="fas fa-map-marker-alt"></i> {{ formation.lieu }}</li>
+            </ul>
+
+            <a href="{{ formation.get_absolute_url }}" class="btn btn-outline-primary btn-sm mt-auto">
+                Voir la formation <i class="fas fa-arrow-right ms-1"></i>
+            </a>
+        </div>
+    </div>
+</div>

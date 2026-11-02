@@ -1,0 +1,180 @@
+/* ==========================================================================
+   Formations — styles partagés entre la page catalogue et la page détail
+   (templates ressources/catalogue.html et ressources/detail_formation.html)
+   ========================================================================== */
+
+/* --- Titres de section (catalogue) --- */
+.formation-section-title {
+    font-weight: 700;
+    font-family: 'Nunito', sans-serif;
+    position: relative;
+    padding-bottom: .5rem;
+}
+.formation-section-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 48px;
+    height: 3px;
+    background-color: var(--bs-primary, #0d6efd);
+    border-radius: 2px;
+}
+
+/* --- Barre de filtres (catalogue) --- */
+.formation-filters {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+}
+
+/* --- Grille de cartes (catalogue) --- */
+.formation-card-col {
+    width: 100%;
+    max-width: 100%;
+    flex: 0 0 100%;
+}
+@media (min-width: 768px) {
+    .formation-card-col { flex: 0 0 50%; max-width: 50%; }
+}
+@media (min-width: 992px) {
+    .formation-card-col { flex: 0 0 33.3333%; max-width: 33.3333%; }
+}
+
+.formation-card {
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,.06);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+.formation-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(0,0,0,.12);
+}
+
+.formation-card-image {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+    background: #eef1f5;
+}
+.formation-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .4s ease;
+}
+.formation-card:hover .formation-image {
+    transform: scale(1.05);
+}
+.formation-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #b9c2cc;
+}
+
+.formation-title a {
+    color: #212529;
+    text-decoration: none;
+}
+.formation-title a:hover {
+    color: var(--bs-primary, #0d6efd);
+}
+
+/* --- Page détail : en-tête, image principale --- */
+.formation-detail-image-card {
+    position: relative;
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+}
+.formation-detail-image {
+    max-height: 420px;
+    object-fit: cover;
+}
+
+.formation-similaire-item:last-child {
+    border-bottom: none !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* ==========================================================================
+   Éléments communs aux deux pages : badges, étiquettes, métadonnées
+   ========================================================================== */
+
+/* Zoom au survol sur une image (carte ou image principale) */
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0);
+    color: #fff;
+    font-size: 1.5rem;
+    opacity: 0;
+    transition: opacity .25s ease, background .25s ease;
+}
+.formation-card-image a:hover .image-overlay,
+.formation-detail-image-card a:hover .image-overlay {
+    opacity: 1;
+    background: rgba(0,0,0,.25);
+}
+
+/* Badge coloré par type de formation (TypeFormation.couleur) */
+.formation-type-badge {
+    display: inline-block;
+    align-self: flex-start;
+    color: #fff;
+    font-size: .72rem;
+    font-weight: 600;
+    padding: .3rem .6rem;
+    border-radius: 6px;
+}
+
+/* Étiquette de catégorie ("à la carte" / "sur mesure") */
+.formation-categorie-tag {
+    font-size: .72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    padding: .3rem .65rem;
+    border-radius: 999px;
+}
+/* Variante "vignette" : positionnée en absolu sur l'image (cartes du catalogue) */
+.formation-categorie-tag:not(.formation-categorie-tag--inline) {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #fff;
+    color: #212529;
+    box-shadow: 0 2px 6px rgba(0,0,0,.15);
+}
+/* Variante "inline" : utilisée dans les en-têtes et listes (page détail) */
+.formation-categorie-tag--inline {
+    background: #fff;
+    border: 1px solid #e9ecef;
+}
+
+/* Couleurs par valeur de categorie_formation (ajouter une règle si une
+   nouvelle catégorie apparaît dans l'admin) */
+.formation-categorie-a-la-carte { border-left: 4px solid #0d6efd; }
+.formation-categorie-sur-mesure { border-left: 4px solid #fd7e14; }
+
+/* Métadonnées (période, lieu) avec icône */
+.formation-meta {
+    font-size: .9rem;
+    color: #6c757d;
+}
+.formation-meta li {
+    margin-bottom: .25rem;
+}
+.formation-meta i {
+    width: 18px;
+    color: #adb5bd;
+}
