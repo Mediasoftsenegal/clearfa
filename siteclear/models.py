@@ -123,7 +123,7 @@ class Actualite(models.Model):
                     img.save(self.image_slider.path, quality=95)
 
     def get_absolute_url(self):
-        return reverse('actualite_detail', kwargs={'slug': self.slug})
+        return reverse('articles', kwargs={'slug': self.slug})
 
     @property
     def image_url(self):

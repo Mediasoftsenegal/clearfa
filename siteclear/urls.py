@@ -9,7 +9,7 @@ urlpatterns = [
 
     # path('langue/<str:language_code>/', views.switch_language, name='switch_language'),
 
-    path('recherche/', views.search_view, name='recherche'),
+    path('api/recherche/', views.search_view, name='recherche-globale'),
     path('appui/',views.appui_view, name='appui'),
     path('renforcement/',views.renforcement_view, name='renforcement'),
     path('recherche/',views.recherche_view, name='recherche'),
@@ -34,7 +34,7 @@ urlpatterns = [
 
     path('catalogue/', views.catalogue_formation_view.as_view(), name='catalogue'),
     path('formation/<slug:slug>/', views.detail_formation_view, name='detail_formation'),
-    path('recherche/', views.recherche_formations_view, name='recherche'),
+    path('recherche-formations/', views.recherche_formations_view, name='recherche-formations'),
     path('categorie/<slug:categorie_slug>/', views.formations_par_categorie, name='categorie'),
 
     path('actualites/', views.actualites_gloable_view, name='actualites'),      
@@ -57,6 +57,7 @@ urlpatterns = [
     path('equipe.gali/', views.gali_view, name='gali'),
     path('equipe.lamine.fall/', views.lamine_view, name='lamine.fall'),
     path('equipe.christian/', views.christian_view, name='christian'),
+    path('equipe.fifame/', views.fifame_view, name='fifame'),
     # path('equipe.marie/', views.marie_view, name='marie'),
     # path('equipe.tsanta/', views.tsanta_view, name='tsanta'),
     path('debug/', views.debug_view, name='debug'),

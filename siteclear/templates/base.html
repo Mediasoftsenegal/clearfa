@@ -250,23 +250,6 @@
     {% endblock %}
 
     <script>
-        // Données de recherche simulées (à remplacer par votre API)
-        const searchData = [
-            {
-                title: "Formation en évaluation",
-                description: "Programmes de formation professionnelle en évaluation",
-                url: "{% url 'se-former-avec-clear' %}",
-                type: "Prestation"
-            },
-            {
-                title: "Catalogue des ressources",
-                description: "Bibliothèque complète de documents et ressources",
-                url: "{% url 'catalogue' %}",
-                type: "Ressource"
-            },
-            // ... autres données de recherche
-        ];
-
         // Gestion de la recherche
         function performSearch() {
             const searchTerm = $('#globalSearch').val() || $('#globalSearchMobile').val();
@@ -275,34 +258,34 @@
                 return;
             }
 
-            // Simulation de recherche (remplacer par appel API)
-            const results = searchData.filter(item => 
-                item.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                item.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                item.type.toLowerCase().includes(searchTerm.toLowerCase())
-            );
+            fetch("{% url 'recherche-globale' %}?q=" + encodeURIComponent(searchTerm.trim()))
+                .then(response => {
+                    if (!response.ok) throw new Error(response.status);
+                    return response.json();
+                })
+                .then(data => displayResults(data.results))
+                .catch(() => displayMessage('La recherche est momentanément indisponible'));
+        }
 
-            displayResults(results);
+        function displayMessage(message) {
+            const block = $('<div class="no-results">')
+                .append('<i class="fas fa-search fa-2x mb-2"></i>')
+                .append($('<div>').text(message));
+            $('#searchResults, #searchResultsMobile').empty().append(block).show();
         }
 
         function displayResults(results) {
-            const resultsHtml = results.length > 0 ? 
-                results.map(item => `
-                    <div class="search-result-item" onclick="window.location.href='${item.url}'">
-                        <div class="result-title">
-                            <span class="result-type">${item.type}</span>
-                            ${item.title}
-                        </div>
-                        <div class="result-description">${item.description}</div>
-                    </div>
-                `).join('') :
-                `<div class="no-results">
-                    <i class="fas fa-search fa-2x mb-2"></i>
-                    <div>Aucun résultat trouvé</div>
-                </div>`;
-
-            $('#searchResults').html(resultsHtml).show();
-            $('#searchResultsMobile').html(resultsHtml).show();
+            if (!results.length) {
+                displayMessage('Aucun résultat trouvé');
+                return;
+            }
+            // .text() et .attr() échappent les titres saisis dans l'administration
+            const items = results.map(item => $('<a class="search-result-item d-block text-decoration-none">')
+                .attr('href', item.url)
+                .append($('<div class="result-title">')
+                    .append($('<span class="result-type">').text(item.type), ' ', document.createTextNode(item.title)))
+                .append($('<div class="result-description">').text(item.description)));
+            $('#searchResults, #searchResultsMobile').empty().append(items).show();
         }
 
         function hideResults() {
@@ -343,13 +326,12 @@
                     e.preventDefault();
                     const activeResult = $('.search-result-item.hover');
                     if (activeResult.length) {
-                        window.location.href = activeResult.find('a').attr('href') || activeResult.attr('onclick').match(/'([^']+)'/)[1];
-                    } else if (results.length > 0) {
-                        window.location.href = results.first().find('a').attr('href') || results.first().attr('onclick').match(/'([^']+)'/)[1];
+                        window.location.href = activeResult.attr('href');
+                    } else {
+                        performSearch();
                     }
                 }
             });
-    
 
         // Recherche globale accessible via Ctrl+K
         $(document).on('keydown', function(e) {
