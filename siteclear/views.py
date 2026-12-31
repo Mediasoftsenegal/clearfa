@@ -12,7 +12,10 @@ from django.http import JsonResponse
 from django.utils import translation
 from django.shortcuts import redirect
 from django.http import HttpResponseRedirect
-from datetime import date 
+from datetime import date
+from html import unescape
+from django.urls import reverse
+from django.utils.text import Truncator
 
 def debug_view(request):
     """Vue pour debugger les problèmes"""
@@ -23,72 +26,62 @@ def debug_view(request):
         'path': request.path
     })
 
-def search_view(request): 
-    query = request.GET.get('q')
-    results = []
-    if query:
-        results = Actualite.objects.filter(
-            Q(titre__icontains=query) |
-            Q(contenu__icontains=query)
-        ).distinct()
-    return render(request, 'search_results.html', {'results': results, 'query': query})
-
 def search_view(request):
-    query = request.GET.get('q', '')
+    """Recherche globale du site (JSON), appelée par la barre de recherche."""
+    query = request.GET.get('q', '').strip()
     results = []
-    
+
     if query:
-        # Recherche dans les actualités
-        actualites = Actualite.objects.filter(
+        actualites = Actualite.objects.filter(est_publie=True).filter(
             Q(titre__icontains=query) | Q(contenu__icontains=query)
-        ).values('titre', 'slug', 'resume')[:5]
-        
+        ).order_by('-date_publication')[:5]
         for act in actualites:
             results.append({
-                'title': act['titre'],
-                'description': act['resume'],
-                'url': f'/actualites/{act["slug"]}/',
+                'title': act.titre,
+                'description': resume_texte(act.contenu),
+                'url': reverse('articles', kwargs={'slug': act.slug}),
                 'type': 'Actualité'
             })
-        
-        # Recherche dans les documents
-        documents = Document.objects.filter(
-            Q(titre__icontains=query) | Q(description__icontains=query)
-        ).values('titre', 'fichier', 'description')[:5]
-        
+
+        documents = Documents.objects.filter(est_public=True).filter(
+            Q(titredoc__icontains=query) | Q(description__icontains=query)
+        ).order_by('-date_upload')[:5]
         for doc in documents:
             results.append({
-                'title': doc['titre'],
-                'description': doc['description'],
-                'url': doc['fichier'].url if doc['fichier'] else '#',
+                'title': doc.titredoc,
+                'description': resume_texte(doc.description),
+                'url': doc.fichier.url if doc.fichier else reverse('documentation'),
                 'type': 'Document'
             })
-        
-        # Recherche dans les formations
-        formations = Formation.objects.filter(
-            Q(nom__icontains=query) | Q(description__icontains=query)
-        ).values('nom', 'slug', 'description')[:5]
-        
+
+        formations = Formation.objects.filter(statut='publie', slug__isnull=False).exclude(slug='').filter(
+            Q(nom_formation__icontains=query) | Q(description__icontains=query)
+        )[:5]
         for form in formations:
             results.append({
-                'title': form['nom'],
-                'description': form['description'],
-                'url': f'/formations/{form["slug"]}/',
+                'title': form.nom_formation,
+                'description': resume_texte(form.description),
+                'url': form.get_absolute_url(),
                 'type': 'Formation'
             })
-    
+
     return JsonResponse({'results': results})
+
+
+def resume_texte(contenu, longueur=150):
+    """Extrait en texte simple d'un contenu HTML."""
+    return Truncator(unescape(strip_tags(contenu or '')).strip()).chars(longueur)
 
 # Create your views here.   
 def accueil_view(request):
       # Récupérer les 5 derniers articles 
-    dernier_articles = Actualite.objects.all().order_by('-date_publication')[:3]
+    dernier_articles = Actualite.objects.filter(est_publie=True).order_by('-date_publication')[:3]
    
     # slider vue
     slider_actualites = Actualite.objects.filter(
         est_publie=True,
         image_slider__isnull=False
-    ).order_by('-date_publication')[:10]
+    ).exclude(image_slider='').order_by('-date_publication')[:10]
  
     # Debug
     # print(f"Nombre d'actualités chargées : {slider_actualites.count()}")
@@ -183,7 +176,7 @@ def clean_content(contenu):
     return strip_tags(contenu)
 
 def actualites_gloable_view(request):
-    articles_actu  = Actualite.objects.order_by ('-date_publication')
+    articles_actu  = Actualite.objects.filter(est_publie=True).order_by('-date_publication')
     paginator = Paginator(articles_actu,9)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
@@ -191,14 +184,14 @@ def actualites_gloable_view(request):
     return render(request,'actualites/actualites.html', {'page_obj': page_obj}) 
     
 def actualites_a_la_une_view(request):
-    return render(request,'actualites/actualites-a-la-une.html') 
+    return redirect('actualites')
 
 def articles_detail_view(request, slug):
     # Récupère l'article sélectionné
-    article = get_object_or_404(Actualite,slug=slug)
+    article = get_object_or_404(Actualite, slug=slug, est_publie=True)
 
     # Récupère les 5 derniers articles (excluant l'article actuel)
-    derniers_articles = Actualite.objects.exclude(id=article.id)\
+    derniers_articles = Actualite.objects.filter(est_publie=True).exclude(id=article.id)\
                                    .order_by('-date_publication')[:3]
     
     context = {
@@ -255,6 +248,8 @@ def ibrahim_abba_view(request):
     return render(request,'equipe/ibrahim_adda.html')
 def nassibou_view(request):
     return render(request,'equipe/nassibou.html')
+def fifame_view(request):
+    return render(request,'equipe/fifame.html')
 def francine_view(request):
     return render(request,'equipe/francine.html')
 def yayendakhte_view(request):
@@ -324,7 +319,7 @@ class catalogue_formation_view(ListView):
             )
 
         type_formation = self.request.GET.get('type')
-        if type_formation:
+        if type_formation and type_formation.isdecimal():
             queryset = queryset.filter(type_id=type_formation)
 
         categorie = self.request.GET.get('categorie')
@@ -422,7 +417,7 @@ def formations_par_categorie(request, categorie_slug):
         'categorie': categorie,
         'formations': formations,
     }
-    return render(request, 'formations/formations_categorie.html', context)
+    return render(request, 'ressources/formations_categorie.html', context)
 
 # def switch_language(request, language_code):
 #     """
