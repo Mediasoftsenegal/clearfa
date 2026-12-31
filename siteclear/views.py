@@ -255,6 +255,8 @@ def ibrahim_abba_view(request):
     return render(request,'equipe/ibrahim_adda.html')
 def nassibou_view(request):
     return render(request,'equipe/nassibou.html')
+def fifame_view(request):
+    return render(request,'equipe/fifame.html')
 def francine_view(request):
     return render(request,'equipe/francine.html')
 def yayendakhte_view(request):

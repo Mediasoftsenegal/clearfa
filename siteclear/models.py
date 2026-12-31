@@ -204,7 +204,7 @@ class Documents(models.Model):
 
     def extension(self):
         return self.fichier.name.split('.')[-1].upper()
-    
+# Galerie    
 
 def upload_to_gallery(instance, filename):
     name, ext = os.path.splitext(filename)
@@ -366,7 +366,7 @@ class Formation(models.Model):
     ]
 
     nom_formation = models.CharField(max_length=200, verbose_name="Nom de la formation")
-    slug = models.SlugField(max_length=200, unique=True, null=True ,blank=True)
+    slug = models.SlugField(max_length=200, unique=True, blank=True)
     type = models.ForeignKey(TypeFormation, on_delete=models.CASCADE, verbose_name="Type de formation")
     categorie_formation = models.CharField(max_length=255, verbose_name="Catégorie formation",null=True, blank=True)
     description = HTMLField(null=True, blank=True)
