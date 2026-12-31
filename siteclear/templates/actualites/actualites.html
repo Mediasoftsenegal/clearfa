@@ -67,13 +67,14 @@
             </div>
         </div>
         
-        {% if forloop.counter|divisibleby:3 and not forloop.last %}
-        <div class="row">
-            {% endif %}
-            {% endfor %}
+        {% empty %}
+        <div class="col-12 text-center">
+            <p class="text-muted">Aucun article disponible pour le moment.</p>
         </div>
-   </div> 
+        {% endfor %}
+    </div>
     <!-- Pagination -->
+    {% if page_obj.paginator.num_pages > 1 %}
     <div class="row mt-5">
         <div class="col-12">
             <nav aria-label="Page navigation">
@@ -115,6 +116,7 @@
             </nav>
         </div>
     </div>
+    {% endif %}
 </div> 
     <!-- About End -->
      {% include "footer.html" %}

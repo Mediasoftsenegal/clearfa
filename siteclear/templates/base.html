@@ -250,7 +250,9 @@
     {% endblock %}
 
     <script>
-        // Gestion de la recherche
+        // Gestion de la recherche : seule la dernière requête compte, 10 s au maximum
+        let searchRequest = null;
+
         function performSearch() {
             const searchTerm = $('#globalSearch').val() || $('#globalSearchMobile').val();
             if (!searchTerm.trim()) {
@@ -258,13 +260,20 @@
                 return;
             }
 
-            fetch("{% url 'recherche-globale' %}?q=" + encodeURIComponent(searchTerm.trim()))
+            if (searchRequest) searchRequest.abort();
+            const request = searchRequest = new AbortController();
+            const timeout = setTimeout(() => request.abort(), 10000);
+            const isCurrent = () => searchRequest === request;
+
+            displayMessage('Recherche en cours…');
+            fetch("{% url 'recherche-globale' %}?q=" + encodeURIComponent(searchTerm.trim()), { signal: request.signal })
                 .then(response => {
                     if (!response.ok) throw new Error(response.status);
                     return response.json();
                 })
-                .then(data => displayResults(data.results))
-                .catch(() => displayMessage('La recherche est momentanément indisponible'));
+                .then(data => { if (isCurrent()) displayResults(data.results); })
+                .catch(() => { if (isCurrent()) displayMessage('La recherche est momentanément indisponible'); })
+                .finally(() => clearTimeout(timeout));
         }
 
         function displayMessage(message) {
@@ -289,6 +298,8 @@
         }
 
         function hideResults() {
+            if (searchRequest) searchRequest.abort();
+            searchRequest = null;
             $('#searchResults').hide();
             $('#searchResultsMobile').hide();
         }

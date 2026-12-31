@@ -366,7 +366,7 @@ class Formation(models.Model):
     ]
 
     nom_formation = models.CharField(max_length=200, verbose_name="Nom de la formation")
-    slug = models.SlugField(max_length=200, unique=True, blank=True)
+    slug = models.SlugField(max_length=200, unique=True, null=True, blank=True)
     type = models.ForeignKey(TypeFormation, on_delete=models.CASCADE, verbose_name="Type de formation")
     categorie_formation = models.CharField(max_length=255, verbose_name="Catégorie formation",null=True, blank=True)
     description = HTMLField(null=True, blank=True)
@@ -403,6 +403,8 @@ class Formation(models.Model):
         return self.nom_formation
     
     def get_absolute_url(self):
+        if not self.slug:
+            return reverse('catalogue')
         return reverse('detail_formation', kwargs={'slug': self.slug})
     
     def est_publie(self):
